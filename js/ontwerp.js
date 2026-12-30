@@ -88,6 +88,8 @@ export const BOUWSELS = [
   { id: 'compost', soort: 'compost', u: 35.75, v: 0.95, b: 0.8, d: 0.9 },
   { id: 'tunnel', soort: 'boog', langs: 'u', u: 24.1, v: -3.25, b: 2.8, d: 1.7 },
   { id: 'auto', soort: 'auto', u: 8.35, v: 0, b: 1.8, d: 4.4 },
+  // Voor de schuurdeuren, schuin zoals de oprit loopt (draai in graden)
+  { id: 'auto-2', soort: 'auto', u: 19.45, v: 2.85, b: 4.4, d: 1.8, draai: -20, kleur: '#C3C8C6' },
   { id: 'hangmat', soort: 'hangmat', u: 16.6, v: -1, b: 3, d: 0.7 },
   // Staan er al: de schutting achteraan, de haag van de buren in het midden (zie ITEMS), hun lage hekje vooraan en de poort (hoogtes geschat)
   { id: 'schutting', soort: 'schutting', van: [36.9, noordgrens(36.9)], naar: [15, noordgrens(15)], h: 1.8, naam: 'schutting', label: [25.8, noordgrens(25.8) + 0.65] },
@@ -202,7 +204,7 @@ export const ZONES = [
     tekst: 'Vier rododendrons en een magnolia vormen een groene muur achter de beukenhaag. Daaronder groeit van alles in kleine groepjes, dus er is bijna altijd iets te zien. Veel ervan kun je ook eten: vossenbessen, daslook, rabarber en de bloemen van viooltje en daglelie. Bijna al het giftige staat hier en langs de oprit, zodat je achter onbezorgd kunt plukken.' },
   { id: 'oprit', nr: 2, naam: 'Groene oprit', u: 5, v: 6.6, kijk: [5, 5, 2.2], blik: 'oprit',
     planten: ['peer', 'honingbes', 'kiwibes', 'jasmijn', 'clematis', 'iris', 'bloesemboom', 'narcis', 'longkruid', 'viooltje', 'geranium', 'haagburen'],
-    tekst: 'De oprit en de poort blijven zoals ze zijn. De border langs de schutting begint pas voorbij de tegels, zodat je met de auto de ruimte houdt om te draaien. Daar staan jullie honingbessen en stoofpeer. Er komen irissen, clematis, jasmijn en een kiwibes bij, tegen jullie eigen schutting in de volle zon. Naast het huis blijft de bloesemboom staan, met narcissen, longkruid en viooltjes eronder. De haag van de buren blijft ook.' },
+    tekst: 'De oprit en de poort blijven zoals ze zijn. De border langs de schutting begint pas voorbij de tegels, zodat je met de auto de ruimte houdt om te draaien. Voor de schuurdeuren is plek voor een tweede auto. Daar staan jullie honingbessen en stoofpeer. Er komen irissen, clematis, jasmijn en een kiwibes bij, tegen jullie eigen schutting in de volle zon. Naast het huis blijft de bloesemboom staan, met narcissen, longkruid en viooltjes eronder. De haag van de buren blijft ook.' },
   { id: 'bessenpad', nr: 3, naam: 'Bessenpad', u: -3, v: -5, kijk: [-1.5, -3.5, 2.8], blik: 'bessen',
     planten: ['blauwebes', 'bosaardbei'],
     tekst: 'De smalle strook langs het huis wordt een snoeproute van voor naar achter. Zes blauwe bessen van drie rassen geven van juli tot september fruit, met bosaardbeien eronder. Op de grond ligt schors, dus je loopt er het hele jaar droog.' },

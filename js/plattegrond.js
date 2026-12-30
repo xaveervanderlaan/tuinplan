@@ -341,7 +341,7 @@ export class Plattegrond {
     const [x, y] = this.xy([b.u, b.v]);
     // b.b = maat in de u-richting, b.d = maat in de v-richting
     const w = this.staand ? b.d : b.b, h = this.staand ? b.b : b.d;
-    const g = el('g', { transform: `translate(${f(x)} ${f(y)})`, class: 'bouwsel ' + b.soort }, ['boog', 'pergola', 'hangmat'].includes(b.soort) ? this.boven : this.grond);
+    const g = el('g', { transform: `translate(${f(x)} ${f(y)})${b.draai ? ` rotate(${b.draai})` : ''}`, class: 'bouwsel ' + b.soort }, ['boog', 'pergola', 'hangmat'].includes(b.soort) ? this.boven : this.grond);
     const R = (a) => el('rect', a, g);
     if (b.soort === 'kas') {
       R({ x: -w / 2, y: -h / 2, width: w, height: h, class: 'glas' });
@@ -388,10 +388,11 @@ export class Plattegrond {
     } else if (b.soort === 'pot') {
       el('circle', { r: b.b / 2, class: 'terracotta' }, g); el('circle', { r: b.b / 2 - 0.06, class: 'aarde' }, g);
     } else if (b.soort === 'auto') {
-      R({ x: -w / 2, y: -h / 2, width: w, height: h, rx: 0.45, class: 'auto' });
+      const lak = b.kleur ? { style: `fill:${b.kleur}` } : {};
+      R({ x: -w / 2, y: -h / 2, width: w, height: h, rx: 0.45, class: 'auto', ...lak });
       const lang = w > h, a = lang ? w : h, c = lang ? h : w;
       const ruit = (t, l) => (lang ? { x: t * a, y: -c * 0.39, width: l * a, height: c * 0.78, rx: 0.2 } : { x: -c * 0.39, y: t * a, width: c * 0.78, height: l * a, rx: 0.2 });
-      R({ ...ruit(-0.3, 0.58), class: 'ruit' }); R({ ...ruit(-0.17, 0.32), class: 'auto' });
+      R({ ...ruit(-0.3, 0.58), class: 'ruit' }); R({ ...ruit(-0.17, 0.32), class: 'auto', ...lak });
     } else if (b.soort === 'stap') {
       el('path', { d: vlek(0, 0, b.b / 2, toeval(b.u + 'x' + b.v), 7, 0.08), class: 'stapsteen' }, g);
     } else {

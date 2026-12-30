@@ -445,9 +445,13 @@ export class DrieD {
     } else if (b.soort === 'auto') {
       // Met de lange kant langs u of v
       const langsU = b.b > b.d, l = Math.max(b.b, b.d), br = Math.min(b.b, b.d);
-      const deel = (x, y, z, lx, ly, h, kl) => this.#blok(b.u + (langsU ? x : y), b.v + (langsU ? y : x), z, langsU ? lx : ly, langsU ? ly : lx, h, kl);
-      deel(0, 0, 0.25, l, br, 0.55, '#8FA3AD'); deel(0.2, 0, 0.8, l * 0.55, br * 0.86, 0.6, '#4B5B63');
-      for (const s of [-1, 1]) for (const t of [-1, 1]) deel(s * l * 0.31, t * (br / 2 - 0.1), 0, 0.62, 0.22, 0.6, '#2B3034');
+      const hoek = ((b.draai ?? 0) * Math.PI) / 180, c = Math.cos(hoek), s = Math.sin(hoek);
+      const deel = (x, y, z, lx, ly, h, kl) => {
+        const [p, q] = langsU ? [x, y] : [y, x];
+        this.#blok(b.u + p * c - q * s, b.v + p * s + q * c, z, langsU ? lx : ly, langsU ? ly : lx, h, kl).rotation.y = -hoek;
+      };
+      deel(0, 0, 0.25, l, br, 0.55, b.kleur ?? '#8FA3AD'); deel(0.2, 0, 0.8, l * 0.55, br * 0.86, 0.6, '#4B5B63');
+      for (const a of [-1, 1]) for (const t of [-1, 1]) deel(a * l * 0.31, t * (br / 2 - 0.1), 0, 0.62, 0.22, 0.6, '#2B3034');
     } else if (b.soort === 'compost') this.#blok(b.u, b.v, 0, b.b, b.d, 0.9, '#7A5B41');
   }
 
