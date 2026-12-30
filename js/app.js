@@ -39,10 +39,10 @@ plaatsItems();
 const aantal = {};
 for (const i of ITEMS) aantal[i.sp] = (aantal[i.sp] ?? 0) + i.pts.length * (PLANTEN[i.sp].per ?? 1);
 const inPlan = Object.keys(PLANTEN).filter((s) => aantal[s]);
-const teKopen = (s) => (PLANTEN[s].bestaand ? 0 : Math.max(0, aantal[s] - (PLANTEN[s].heeft ?? 0)));
+const teKopen = (s) => (PLANTEN[s].bestaand || PLANTEN[s].gekocht ? 0 : Math.max(0, aantal[s] - (PLANTEN[s].heeft ?? 0)));
 
 // ── Plattegrond en 3D ──
-const kaart = new Plattegrond($('#kaart'), {
+const bij = {
   kiesPlant: (sp, item) => kies({ plant: sp, item }),
   kiesZone: (z) => kies({ zone: z }),
   kiesNiets: () => (stand.plant || stand.zone) && kies({}),
@@ -57,8 +57,20 @@ const kaart = new Plattegrond($('#kaart'), {
     bewaar(); plaatsItems(); teken(); paneel();
     setTimeout(() => meld(null), 2500);
   },
-});
+};
+const kaart = new Plattegrond($('#kaart'), bij);
 let drieD = null, in3D = false;
+
+// Wat slepen doet: 'draai' of 'beeld' (alleen in 3D), of 'plant' om planten te verplaatsen (in beide weergaven).
+let greep = 'draai';
+function zetGreep(g) {
+  greep = g;
+  kaart.schuiven = g === 'plant';
+  $('#kaart').classList.toggle('schuift', kaart.schuiven);
+  $('#klaar').hidden = !kaart.schuiven || in3D;
+  document.querySelector(`[name=greep][value="${g}"]`).checked = true;
+  drieD?.zetGreep(g);
+}
 
 function teken() {
   document.documentElement.dataset.seizoen = stand.m <= 2 || stand.m === 12 ? 'winter' : stand.m <= 5 ? 'lente' : stand.m <= 8 ? 'zomer' : 'herfst';
@@ -80,15 +92,14 @@ function meld(tekst, fout = false, even = 0) {
 
 async function naar3D(aan, blik) {
   in3D = aan;
-  if (aan && kaart.schuiven) { kaart.schuiven = false; $('#kaart').classList.remove('schuift'); $('#klaar').hidden = true; }
   document.querySelector(`[name=weergave][value="${aan ? '3d' : '2d'}"]`).checked = true;
-  $('#kaart').hidden = aan; $('#dried').hidden = !aan; $('#blikken').hidden = !aan; $('#zoom').hidden = aan; $('#kompas').hidden = aan;
+  $('#kaart').hidden = aan; $('#dried').hidden = !aan; $('#stuur3d').hidden = !aan; $('#zoom').hidden = aan; $('#kompas').hidden = aan;
   document.querySelector('.titel').hidden = aan && innerWidth > 900;
   if (aan && !drieD) {
     meld('Het 3D-beeld wordt opgebouwd…');
     try {
       const { DrieD } = await import('./drie-d.js');
-      drieD = new DrieD($('#dried'));
+      drieD = new DrieD($('#dried'), bij);
       meld(null);
     } catch (e) {
       console.error(e);
@@ -97,6 +108,7 @@ async function naar3D(aan, blik) {
     }
   }
   if (aan !== in3D) return; // intussen teruggeschakeld
+  zetGreep(greep);
   teken();
   if (aan) blikAan(blik ?? 'vogel', !blik);
 }
@@ -125,6 +137,7 @@ const strook = (p) => `<span class="strook" style="--bloei:${p.bloei?.kl ?? 'tra
 const koopregel = (s) => {
   const p = PLANTEN[s], n = teKopen(s);
   if (p.bestaand) return '<em>staat er al</em>';
+  if (p.gekocht) return '<em>al gekocht</em>';
   if (p.heeft && !n) return p.heeft === 1 ? '<em>hebben jullie al</em>' : `<em>${p.heeft} hebben jullie al</em>`;
   return `${n} ${n === 1 ? 'stuk' : 'stuks'}`;
 };
@@ -206,6 +219,10 @@ $('#uur').addEventListener('input', (e) => {
   cancelAnimationFrame(uurwacht); uurwacht = requestAnimationFrame(teken);
 });
 $('#weergave').addEventListener('change', (e) => naar3D(e.target.value === '3d'));
+$('#greep').addEventListener('change', (e) => {
+  zetGreep(e.target.value); paneel();
+  meld({ draai: 'Sleep om rond te kijken.', beeld: 'Sleep om door de tuin te schuiven.', plant: 'Sleep een plant naar een andere plek. Ernaast slepen draait het beeld.' }[greep], false, 4000);
+});
 $('#zoom').addEventListener('click', (e) => { const z = e.target.dataset.zoom; if (z) Number(z) ? kaart.zoomen(Number(z)) : kaart.herstel(); });
 
 const oppassen = (p) => !!(p.giftig || p.hond);
@@ -234,8 +251,7 @@ document.addEventListener('click', async (e) => {
   else if (d.zone) { if (in3D && !b.closest('.paneel')) await naar3D(false); kies({ zone: d.zone }); if (in3D) { const z = ZONES.find((q) => q.id === d.zone); if (z.blik) blikAan(z.blik); } if (!b.closest('.plan')) naarPlan(); }
   else if (d.blik) { if (!b.closest('.plan')) naarPlan(); in3D ? blikAan(d.blik) : naar3D(true, d.blik); }
   else if (d.schuif != null) {
-    if (in3D) await naar3D(false);
-    kaart.schuiven = !kaart.schuiven; $('#kaart').classList.toggle('schuift', kaart.schuiven); $('#klaar').hidden = !kaart.schuiven; teken(); paneel();
+    zetGreep(kaart.schuiven ? 'draai' : 'plant'); teken(); paneel();
     if (kaart.schuiven && innerWidth <= 900) naarPlan();
     meld(kaart.schuiven ? 'Sleep een plant naar een andere plek.' : null, false, 4000);
   } else if (d.herstel != null) { schuif = {}; bewaar(); if (location.hash.startsWith('#eigen')) history.replaceState(null, '', location.pathname); plaatsItems(); teken(); paneel(); }

@@ -1,6 +1,7 @@
 // Alle planten in het ontwerp.
 //
 // wens   = stond op de wensenlijst      heeft = aantal dat er al is
+// gekocht = al gekocht, aantal onbekend
 // per    = aantal bollen of knollen per getekend plekje (standaard 1)
 // giftig = waarschuwing (null = geen)   eet   = wat je ervan eet (null = niets)
 // hond   = waarom je oplet met een hond, bij planten die voor mensen niet giftig zijn
@@ -34,14 +35,23 @@ export const PLANTEN = {
     let: 'Twee rassen bestuiven elkaar. Met één boom ben je afhankelijk van een appelboom bij de buren.',
   },
   peer: {
-    naam: 'Peer', latijn: 'Pyrus communis', soort: 'fruitboom', wens: true, heeft: 1,
+    naam: 'Stoofpeer', latijn: 'Pyrus communis', soort: 'fruitboom', wens: true, heeft: 1,
     ras: 'De boom die er al staat',
     vorm: 'boom', h: 3.8, r: 1.5, blad: [4, 11], kleur: '#5A8F3E', herfst: '#D08A2B',
-    bloei: { m: [4], kl: '#FFFFFF', d: 0.9 }, vrucht: { m: [8, 9], kl: '#C7C24A' }, oogst: [9],
-    eet: 'Peren, vers of gestoofd',
+    bloei: { m: [4], kl: '#FFFFFF', d: 0.9 }, vrucht: { m: [8, 9, 10], kl: '#A98B45' }, oogst: [10],
+    eet: 'Stoofperen. Rauw zijn ze hard en wrang',
     zorg: 'Licht snoeien in februari. Houd de takken boven de oprit kort en leid de andere langs de schutting.',
     plaats: 'Hij staat goed: laat hem staan. Hij staat wel binnen 2 meter van de erfgrens. Laat hem alleen boven de schutting uitgroeien als de buren dat prima vinden.',
-    let: "De nashipeer kan de bestuiver zijn als beide tegelijk bloeien. Dat hangt af van het ras van jullie peer. Draagt hij weinig, dan helpt een tweede ras, zoals 'Conference'.",
+    let: 'Met een tweede perenras in de buurt geeft hij meer peren. Daarvoor komt er een gewone peer op het gazon.',
+  },
+  handpeer: {
+    naam: 'Peer', latijn: 'Pyrus communis', soort: 'fruitboom', wens: true,
+    ras: "'Conference', op zwakke onderstam",
+    vorm: 'boom', h: 3.4, r: 1.5, blad: [4, 11], kleur: '#66983F', herfst: '#D3972F',
+    bloei: { m: [4], kl: '#FFFFFF', d: 0.9 }, vrucht: { m: [8, 9], kl: '#C7C24A' }, oogst: [9],
+    eet: 'Peren om zo van de boom te eten',
+    zorg: 'Eén keer per jaar snoeien, in februari. Pluk de peren als ze nog hard zijn en laat ze binnen rijpen.',
+    let: "'Conference' en de stoofpeer bestuiven elkaar, als ze tegelijk bloeien. Dat hangt af van het ras van de stoofpeer.",
   },
   nashi: {
     naam: 'Nashipeer', latijn: 'Pyrus pyrifolia', soort: 'fruitboom', wens: true,
@@ -61,23 +71,23 @@ export const PLANTEN = {
     hond: 'Ruim gevallen pruimen op. Een pit kan vast komen te zitten in de darmen en bevat blauwzuur.',
   },
   moerbei: {
-    naam: 'Moerbei', latijn: 'Morus', soort: 'fruitboom', wens: true, heeft: 1,
-    ras: 'De boom die jullie al hebben, nu nog in een pot',
-    vorm: 'boom', h: 3.8, r: 1.9, blad: [5, 10], kleur: '#4C8A3B', herfst: '#E0C341',
+    naam: 'Moerbei', latijn: "Morus 'Gerardi Dwarf'", soort: 'fruitboom', wens: true, heeft: 1,
+    ras: "'Gerardi Dwarf', een dwergsoort. Jullie hebben hem al, nu nog in een pot",
+    vorm: 'boom', h: 2.2, r: 1.1, blad: [5, 10], kleur: '#4C8A3B', herfst: '#E0C341',
     vrucht: { m: [7, 8], kl: '#4B1E3F' }, oogst: [7, 8],
     eet: 'Zoete bessen die je van de boom plukt',
-    zorg: 'Eén keer per winter terugsnoeien om hem klein te houden, vóór januari om bloeden te voorkomen.',
-    grond: 'Ja, als het een gewone moerbei is. In een pot blijft hij klein en heeft hij in de zomer elke dag water nodig. Plant hem eind maart of in april, als het niet meer hard vriest. Staat er op het label dat het een dwergmoerbei is? Dan kan hij ook in een grote pot blijven.',
-    let: 'Rijpe bessen geven vlekken. Daarom staat hij boven gras en niet boven het terras.',
+    zorg: 'Groeit langzaam en blijft klein, dus snoeien hoeft bijna niet. Wil je toch iets weghalen, doe dat dan in november of december. Later in de winter verliest hij veel sap.',
+    grond: 'Ja. Plant hem eind maart of in april, als het niet meer hard vriest. Daarna blijft hij ook in de winter buiten, want hij kan goed tegen vorst. Maak de buitenste wortels los als ze rondgroeien en geef de eerste twee zomers water als het droog is.',
+    let: 'Rijpe bessen geven vlekken. Daarom staat hij boven gras en niet bij de auto.',
   },
   vijg: {
-    naam: 'Vijg', latijn: 'Ficus carica', soort: 'fruitboom', wens: true, heeft: 1,
-    ras: 'De plant die jullie al hebben, nu nog in een pot',
+    naam: 'Vijg', latijn: "Ficus carica 'Sultane'", soort: 'fruitboom', wens: true, heeft: 1,
+    ras: "'Sultane', met donkerpaarse vijgen. Jullie hebben hem al, nu nog in een pot",
     vorm: 'struik', h: 2.4, r: 1.3, blad: [5, 11], kleur: '#4F8F45', herfst: '#D7B740',
     vrucht: { m: [8, 9], kl: '#5B3A5A' }, oogst: [8, 9],
     eet: 'Vijgen; het blad geeft een kokosgeur aan siroop',
-    zorg: 'Bij strenge vorst de eerste jaren inpakken met vliesdoek. Verder weinig werk.',
-    grond: 'Ja. Tegen de zuidmuur van de garage staat hij warm en hoef je bijna geen water meer te geven. Plant hem half mei, na de laatste vorst. Maak een gat van ongeveer 60 cm breed en diep en zet tegels langs de zijkanten, niet op de bodem. Met weinig ruimte voor zijn wortels maakt hij meer vijgen en minder blad.',
+    zorg: 'Pak hem de eerste drie winters in met vliesdoek als het streng vriest en leg een dikke laag blad rond de voet. Vriezen er toch takken kapot, dan loopt hij van onderaf weer uit.',
+    grond: 'Ja. In een pot kan ook, maar dan geef je de hele zomer water. Tegen de zuidmuur van de garage staat hij warm en hoeft hij in de winter niet naar binnen. Plant hem half mei, na de laatste vorst. Maak een gat van ongeveer 60 cm breed en diep en zet tegels langs de zijkanten, niet op de bodem. Met weinig ruimte voor zijn wortels maakt hij meer vijgen en minder blad.',
     let: 'Het melksap kan de huid irriteren, vooral in de zon. Snoei met handschoenen.',
     hond: 'Van blad, takken en sap kan een hond ziek worden. Rijpe vijgen zijn niet giftig.',
   },
@@ -302,7 +312,7 @@ export const PLANTEN = {
     hond: 'Alle uiensoorten zijn giftig voor honden en katten, dus ook daslook.',
   },
   rabarber: {
-    naam: 'Rabarber', latijn: 'Rheum rhabarbarum', soort: 'kruid',
+    naam: 'Rabarber', latijn: 'Rheum rhabarbarum', soort: 'kruid', wens: true,
     ras: "'Frambozen Rood'",
     vorm: 'plukje', h: 0.8, r: 0.5, blad: [3, 10], kleur: '#5E9A3E', herfst: '#B79B45',
     oogst: [4, 5, 6],
@@ -434,7 +444,17 @@ export const PLANTEN = {
     bloei: { m: [5, 6], kl: '#F2654A', d: 1 },
     giftig: 'Giftig bij inname. Het sap kan de huid irriteren.',
     zorg: 'In maart knollen in potten zetten. In de zomer rooien en vorstvrij bewaren.',
-    let: 'De enige plant van de lijst die niet winterhard is. Daarom in potten bij de voordeur.',
+    let: 'Kan niet tegen vorst. Daarom in potten bij de voordeur.',
+  },
+  dahlia: {
+    naam: 'Dahlia', latijn: 'Dahlia', soort: 'bol', wens: true, gekocht: true,
+    ras: 'De dahlia’s die jullie al gekocht hebben',
+    vorm: 'plukje', h: 0.9, r: 0.28, blad: [5, 10], kleur: '#5B8F47', herfst: '#8A8244',
+    bloei: { m: [7, 8, 9, 10], kl: '#E4572E', d: 0.8 },
+    eet: 'De bloemblaadjes, als de plant niet bespoten is',
+    zorg: 'Bewaar de knollen tot half mei droog en vorstvrij. Zet ze dan vlak onder de grond, met een stok erbij. Is het blad in het najaar zwart van de vorst, haal de knollen er dan uit en bewaar ze weer binnen.',
+    let: 'De knollen kunnen niet tegen vorst.',
+    hond: 'Een hond of kat kan er last van krijgen aan maag of huid, meestal licht. Laat ook geen knollen rondslingeren.',
   },
 
   // ─── Haag en beschutting ───────────────────────────────────

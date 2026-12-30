@@ -86,7 +86,7 @@ export const BOUWSELS = [
   { id: 'ton-terras', soort: 'ton', u: 2.75, v: -3.75, b: 0.6, d: 0.6 },
   { id: 'compost', soort: 'compost', u: 35.75, v: 0.95, b: 0.8, d: 0.9 },
   { id: 'tunnel', soort: 'boog', langs: 'u', u: 24.1, v: -3.25, b: 2.8, d: 1.7 },
-  { id: 'auto', soort: 'auto', u: 8, v: 3.75, b: 4.4, d: 1.8 },
+  { id: 'auto', soort: 'auto', u: 8.35, v: 0, b: 1.8, d: 4.4 },
   { id: 'hangmat', soort: 'hangmat', u: 16.6, v: -1, b: 3, d: 0.7 },
   // Staan er al: de schutting achteraan, de haag van de buren in het midden (zie ITEMS), hun lage hekje vooraan en de poort (hoogtes geschat)
   { id: 'schutting', soort: 'schutting', van: [36.9, noordgrens(36.9)], naar: [15, noordgrens(15)], h: 1.8, naam: 'schutting', label: [25.8, noordgrens(25.8) + 0.65] },
@@ -138,7 +138,7 @@ export const ITEMS = [
   extra(plek('ranonkel-b', 'ranonkel', [-3.85, 3.95], [-5.85, 3.12], [-4.6, 3.1]), { y: 0.4 }),
 
   // 2 · Groene oprit
-  // De peer en de honingbessen staan er al: van het huis naar de garage eerst de bessen, dan de peer
+  // De stoofpeer en de honingbessen staan er al: van het huis naar de garage eerst de bessen, dan de peer
   extra(plek('honingbes-b', 'honingbes', [12.75, noordgrens(12.75) - 0.5], [14.1, noordgrens(14.1) - 0.5]), { staat: true }),
   extra(plek('peer-b', 'peer', [19.3, noordgrens(19.3) - 0.5]), { staat: true }),
   plek('iris-1-c', 'iris', ...[11.8, 15, 16.55].map((u) => [u, noordgrens(u) - 0.6])),
@@ -151,24 +151,25 @@ export const ITEMS = [
   plek('blauwebes-b', 'blauwebes', ...[-7.5, -5.85, -4.2, -2.55, -0.9, 0.75].map((u) => [u, -3.95])),
   plek('aardbei-pad', 'bosaardbei', ...reeks([-8.1, -4.5], [2, -4.6], 15)),
 
-  // 4 · Terras
+  // 4 · Parkeerplek
   plek('lavendel', 'lavendel', ...reeks([10.52, -1.4], [10.52, 2.25], 9)),
   extra(plek('munt', 'munt', [9.55, -4.45], [9.95, -4.45], [9.55, -4.05], [9.95, -4.05]), { y: 0.42 }),
 
   // 5 · Pluktuin
-  // De pruim staat het verst van het terras: gevallen pruimen trekken wespen
+  // De pruim staat het verst van de overkapping: gevallen pruimen trekken wespen
   plek('nashi-b', 'nashi', [12.4, -4]),
   plek('appel-1-b', 'appel', [15.2, -4.05]),
   plek('appel-2-b', 'appel', [18, -4.1]),
   plek('pruim-b', 'pruim', [20.85, -4.15]),
-  plek('moerbei', 'moerbei', [18.7, -0.75]),
+  plek('handpeer', 'handpeer', [18.7, -0.8]),
   extra(plek('salie', 'salie', [12.3, 0.35], [12.55, 0.7], [12, 0.75]), { y: 0.55 }),
   extra(plek('bieslook', 'bieslook', [11.6, 0.1], [11.55, 0.5], [11.75, -0.25], [12.1, -0.45], [12.5, -0.45]), { y: 0.25 }),
   plek('melisse', 'melisse', [11.4, 1.9], [12.1, 2.1], [12.8, 1.95]),
   plek('vlinder', 'vlinderstruik', [16, 1.75], [17.7, 1.4]),
   plek('ger-vlinder', 'geranium', ...[[14.6, 2.3], [15.4, 2.5], [16.3, 2.45], [18.3, 1.8], [19.9, 0.7], [20.6, 0.1], [21.3, -0.35], [14.6, 1.5]]),
   plek('echinacea-b', 'echinacea', [15.05, 0.8], [15.4, 1.1], [14.75, 1.05], [16.85, 0.75], [18.6, 1.45], [18.95, 1.15], [19.6, 0.75], [19.3, 0.35], [20, 0.4]),
-  plek('calendula-1', 'calendula', [13.3, -0.45], [13.7, -0.1], [13.4, 0.2], [14.3, 0.45], [11.1, -0.7], [11.4, -0.95], [11, 2.5], [11.6, 2.75], [12.4, 2.75]),
+  plek('dahlia', 'dahlia', [13.62, -0.5], [14, 0], [14.42, 0.45], [13.57, 0.35], [14, 0.72]),
+  plek('calendula-1-b', 'calendula', [11.1, -0.7], [11.4, -0.95], [11, 2.5], [11.6, 2.75], [12.4, 2.75]),
   plek('aardbei-boom', 'bosaardbei', ...[[11.9, -5], [12.9, -5.05], [13.7, -4.6], [13.9, -3.6], [14.3, -5.1], [15.4, -5.15], [16.4, -4.9], [16.6, -3.6], [17.3, -5.2], [18.4, -5.2], [19.3, -4.8], [19.5, -3.7], [20.2, -5.2], [21.3, -5.3], [22, -4.9], [12.4, -3.1], [15.2, -3.05], [18, -3.15]]),
   plek('heemst', 'heemst', [20.75, -1.4], [21.25, -1.15], [21.3, -1.65]),
 
@@ -189,6 +190,7 @@ export const ITEMS = [
   // 8 · Avondbank
   plek('framboos', 'framboos', ...reeks([30.85, 4.62], [33.35, 4.36], 7)),
   plek('krent', 'krent', [34.55, 2.65]),
+  plek('moerbei-b', 'moerbei', [32.2, 1.6]), // zo houdt de bank zijn avondzon
 ];
 
 // ── Plekken ──
@@ -198,16 +200,16 @@ export const ZONES = [
     tekst: 'Vier rododendrons en een magnolia vormen een groene muur achter de beukenhaag. Daaronder groeit van alles in kleine groepjes, dus er is bijna altijd iets te zien. Veel ervan kun je ook eten: vossenbessen, daslook, rabarber en de bloemen van viooltje en daglelie. Bijna al het giftige staat hier en langs de oprit, zodat je achter onbezorgd kunt plukken.' },
   { id: 'oprit', nr: 2, naam: 'Groene oprit', u: 5, v: 6.6, kijk: [5, 5, 2.2], blik: 'oprit',
     planten: ['peer', 'honingbes', 'kiwibes', 'jasmijn', 'clematis', 'iris', 'bloesemboom', 'narcis', 'longkruid', 'viooltje', 'geranium', 'haagburen'],
-    tekst: 'De oprit en de poort blijven zoals ze zijn, en naast het terras blijft jullie parkeerplek vrij. De border langs de schutting begint pas voorbij de auto. Daar staan jullie honingbessen en peer. Er komen irissen, clematis, jasmijn en een kiwibes bij, tegen jullie eigen schutting in de volle zon. Naast het huis blijft de bloesemboom staan, met narcissen, longkruid en viooltjes eronder. De haag van de buren blijft ook.' },
+    tekst: 'De oprit en de poort blijven zoals ze zijn. De border langs de schutting begint pas voorbij de tegels, zodat je met de auto de ruimte houdt om te draaien. Daar staan jullie honingbessen en stoofpeer. Er komen irissen, clematis, jasmijn en een kiwibes bij, tegen jullie eigen schutting in de volle zon. Naast het huis blijft de bloesemboom staan, met narcissen, longkruid en viooltjes eronder. De haag van de buren blijft ook.' },
   { id: 'bessenpad', nr: 3, naam: 'Bessenpad', u: -3, v: -5, kijk: [-1.5, -3.5, 2.8], blik: 'bessen',
     planten: ['blauwebes', 'bosaardbei'],
     tekst: 'De smalle strook langs het huis wordt een snoeproute van voor naar achter. Zes blauwe bessen van drie rassen geven van juli tot september fruit, met bosaardbeien eronder. Op de grond ligt schors, dus je loopt er het hele jaar droog.' },
-  { id: 'terras', nr: 4, naam: 'Terras', u: 8.6, v: 0.6, kijk: [8, -0.5, 2.6], blik: 'terras',
+  { id: 'terras', nr: 4, naam: 'Parkeerplek', u: 8.6, v: -3.1, kijk: [8, -0.5, 2.6], blik: 'terras',
     planten: ['lavendel', 'munt'],
-    tekst: 'Het overdekte terras blijft zoals het is. Lavendel trekt een geurende lijn tussen de tegels en de pluktuin. De munt staat in een bak naast de deur, zodat hij niet kan woekeren. Aan de kant van de oprit blijft het open, want daar staat de auto.' },
+    tekst: 'Op de tegels staat de auto, met de lange kant langs het huis. Onder de overkapping blijft plek om droog te zitten. Lavendel trekt een geurende lijn tussen de tegels en de pluktuin. De munt staat in een bak, zodat hij niet kan woekeren. Gebruiken jullie de tegels later toch als terras, dan hoeft er niets anders te worden aangelegd.' },
   { id: 'pluktuin', nr: 5, naam: 'Pluktuin', u: 14.6, v: -1.15, kijk: [16, -1, 2.2], blik: 'pluktuin',
-    planten: ['nashi', 'appel', 'pruim', 'moerbei', 'oudeboom', 'salie', 'bieslook', 'melisse', 'echinacea', 'calendula', 'vlinderstruik', 'geranium', 'bosaardbei', 'heemst'],
-    tekst: 'Vijf fruitbomen rond een klein klavergazon, met stapstenen en een hangmat ertussen. De boom die al langs de oprit staat, blijft. Ook onder de bomen groeit klaver met bosaardbei: dat blijft groen, voedt de grond en houdt onkruid weg. Vier bomen staan in een rij langs de zuidhaag en schermen zo de buren af. Bij het terras ligt een kruidenspiraal. Regenwater van het garagedak loopt naar een ondiepe kuil, waar de heemst zijn vochtige grond krijgt.' },
+    planten: ['nashi', 'appel', 'pruim', 'handpeer', 'oudeboom', 'salie', 'bieslook', 'melisse', 'dahlia', 'echinacea', 'calendula', 'vlinderstruik', 'geranium', 'bosaardbei', 'heemst'],
+    tekst: 'Vijf fruitbomen rond een klein klavergazon, met stapstenen en een hangmat ertussen. De boom die al langs de oprit staat, blijft. Ook onder de bomen groeit klaver met bosaardbei: dat blijft groen, voedt de grond en houdt onkruid weg. Vier bomen staan in een rij langs de zuidhaag en schermen zo de buren af. Op het gazon komt een gewone peer, die samen met jullie stoofpeer voor meer vruchten zorgt. Bij de tegels ligt een kruidenspiraal, met ernaast de dahlia’s op een van de zonnigste plekken van de tuin. Regenwater van het garagedak loopt naar een ondiepe kuil, waar de heemst zijn vochtige grond krijgt.' },
   { id: 'tunnel', nr: 6, naam: 'Snoeptunnel', u: 25.9, v: -3.35, kijk: [25.5, -2.5, 2.8], blik: 'tunnel',
     planten: ['wijnbes', 'vijg', 'hibiscus', 'stokroos', 'kruisbes', 'aalbes', 'zwartebes', 'bosaardbei'],
     tekst: 'Naast de garage loop je onder een boog vol wijnbessen door. Pas daarachter zie je de moestuin. De garagemuur ligt op het zuiden, krijgt in juni zo’n 12 uur zon en houdt warmte vast. Daar staan jullie vijg, twee hibiscussen en stokrozen. Aan de andere kant, langs de haag, staan kruisbessen, aalbessen en een zwarte bes. Die groeien ook goed met een halve dag zon.' },
@@ -215,15 +217,15 @@ export const ZONES = [
     planten: ['oostindische', 'calendula'],
     tekst: 'Op de plek van de blokhut komt een kas van 2,5 bij 3,8 meter. Als de vloer van de blokhut goed is, kan de kas daarop staan. Drie hoge bakken geven samen ruim 7 m² moestuin. Wat je erin zaait, staat bij Moestuin. Oost-Indische kers en goudsbloem lokken bestuivers en zijn zelf ook eetbaar.' },
   { id: 'avondbank', nr: 8, naam: 'Avondbank', u: 31.3, v: 1.95, kijk: [32.5, 1, 2.8], blik: 'bank',
-    planten: ['framboos', 'krent'],
-    tekst: 'Een bank tegen de achtermuur van de garage, met frambozen binnen handbereik. In juni schijnt de zon hier tot ongeveer negen uur ’s avonds. Het krentenboompje vult de hoek die open kwam te liggen toen het bosje van de buren verdween.' },
+    planten: ['framboos', 'moerbei', 'krent'],
+    tekst: 'Een bank tegen de achtermuur van de garage, met frambozen binnen handbereik. In juni schijnt de zon hier ’s avonds tot ongeveer acht uur. Naast de bank komt jullie moerbei in de grond. Dat is een dwergsoort van ongeveer 2 meter hoog. Hij staat net opzij, zodat de avondzon op de bank blijft vallen. Het krentenboompje vult de hoek die open kwam te liggen toen het bosje van de buren verdween.' },
 ];
 
 // ── Kijkpunten in 3D ── [u, v, hoogte]
 export const BLIKKEN = {
   vogel: { naam: 'Vogelvlucht', van: [12.8, -27, 33], naar: [12.3, 0.4, 0], smal: { van: [45, 1, 27], naar: [20, 1, 0] } },
   weg: { naam: 'Vanaf de weg', van: [-19.5, -7, 1.7], naar: [-8, 0.5, 1.5] },
-  terras: { naam: 'Vanaf het terras', van: [7.4, -0.6, 1.65], naar: [16, -1.6, 1.1] },
+  terras: { naam: 'Vanaf de parkeerplek', van: [9.5, -2.9, 1.65], naar: [16, -1.6, 1.1] },
   pluktuin: { naam: 'In de pluktuin', van: [21.6, -2.2, 1.7], naar: [13, -0.6, 0.9] },
   tunnel: { naam: 'Snoeptunnel', van: [21.7, -3.2, 1.6], naar: [27, -3.45, 1.35] },
   kas: { naam: 'Kas en moestuin', van: [30.7, 3.4, 2], naar: [33.6, -2.6, 0.6] },
@@ -231,7 +233,7 @@ export const BLIKKEN = {
   raam: { naam: 'Kijktuin', verborgen: true, van: [-8.9, 4.4, 1.7], naar: [-11, -2, 0.8] },
   oprit: { naam: 'Oprit', verborgen: true, van: [-13.5, 6.6, 1.7], naar: [6, 5.6, 1.2] },
   bessen: { naam: 'Bessenpad', verborgen: true, van: [-9.2, -4.9, 1.7], naar: [-2, -4.3, 0.9] },
-  bank: { naam: 'Avondbank', verborgen: true, van: [35.3, 0.2, 1.8], naar: [30.6, 2.9, 0.8] },
+  bank: { naam: 'Avondbank', verborgen: true, van: [31, -1.1, 1.7], naar: [31, 3, 0.8] },
 };
 
 // ── Afstand tot de buren ── (Burgerlijk Wetboek 5:42; aan de straatkant geldt geen afstand)

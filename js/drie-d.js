@@ -3,15 +3,16 @@ import * as THREE from '../vendor/three.js';
 import { OrbitControls } from '../vendor/three.js';
 import { PLANTEN, toestand, bloeit, draagt, groei } from './planten.js';
 import { toeval, meng, vloeiendePunten, klem } from './basis.js';
-import { PERCEEL, GEBOUWEN, WEGEN, VLAKKEN, BOUWSELS, BLIKKEN, zonInPlan } from './ontwerp.js';
+import { PERCEEL, GEBOUWEN, WEGEN, VLAKKEN, BOUWSELS, BLIKKEN, KADER, zonInPlan, erfafstand } from './ontwerp.js';
 
 // Tuinmaten naar 3D: straat rechts (x), noord van de kijker af (-z).
 const W = (u, v, y = 0) => new THREE.Vector3(-u, y, -v);
 const vlakVorm = (pts) => new THREE.Shape(pts.map(([u, v]) => new THREE.Vector2(-u, v)));
 
 export class DrieD {
-  constructor(houder) {
+  constructor(houder, bij) {
     this.houder = houder;
+    this.bij = bij; // { tijdensSlepen, verplaats }
     const r = (this.r = new THREE.WebGLRenderer({ antialias: true }));
     r.setPixelRatio(Math.min(devicePixelRatio, 2));
     r.shadowMap.enabled = true;
@@ -28,7 +29,9 @@ export class DrieD {
     this.stuur.minDistance = 0.5;
     this.stuur.maxDistance = 90;
     this.stuur.enableZoom = true;
-    this.stuur.addEventListener('change', () => this.beeld());
+    this.stuur.screenSpacePanning = false; // schuiven gaat over de grond, niet omhoog
+    this.stuur.addEventListener('start', () => cancelAnimationFrame(this.raf));
+    this.stuur.addEventListener('change', () => { this.#binnenKader(); this.beeld(); });
     this.hemel = new THREE.HemisphereLight(0xffffff, 0x8a9a6a, 1.6);
     this.zon = new THREE.DirectionalLight(0xfff2d8, 3);
     this.zon.castShadow = true;
@@ -39,8 +42,10 @@ export class DrieD {
     this.scene.add(this.hemel, this.zon, this.zon.target);
     this.vast = new THREE.Group();
     this.groen = new THREE.Group();
-    this.scene.add(this.vast, this.groen);
+    this.ringen = new THREE.Group();
+    this.scene.add(this.vast, this.groen, this.ringen);
     this.#vormen();
+    this.#invoer();
     this.ro = new ResizeObserver(() => this.#maat());
     this.ro.observe(houder);
     this.#maat();
@@ -65,6 +70,154 @@ export class DrieD {
       spriet: new THREE.MeshLambertMaterial({ flatShading: true }), stip: new THREE.MeshLambertMaterial(),
       blok: new THREE.MeshLambertMaterial(),
     };
+    this.vorm.ring = new THREE.RingGeometry(0.84, 1, 40).rotateX(-Math.PI / 2);
+    this.mat.ring = new THREE.MeshBasicMaterial({ transparent: true, depthTest: false });
+  }
+
+  // ── Slepen: het beeld draaien, het beeld verschuiven of planten verplaatsen ──
+  zetGreep(greep) {
+    const { MOUSE, TOUCH } = THREE, schuif = greep === 'beeld';
+    this.greep = greep;
+    this.stuur.mouseButtons = { LEFT: schuif ? MOUSE.PAN : MOUSE.ROTATE, MIDDLE: MOUSE.DOLLY, RIGHT: schuif ? MOUSE.ROTATE : MOUSE.PAN };
+    this.stuur.touches = { ONE: schuif ? TOUCH.PAN : TOUCH.ROTATE, TWO: schuif ? TOUCH.DOLLY_ROTATE : TOUCH.DOLLY_PAN };
+    this.#omring(null);
+  }
+
+  // Het punt waar de camera om draait blijft in de buurt van de tuin.
+  #binnenKader() {
+    const t = this.stuur.target, oud = t.clone(), { u0, u1, v0, v1 } = KADER.staand;
+    t.x = klem(t.x, -u1, -u0); t.z = klem(t.z, -v1, -v0);
+    this.cam.position.add(t.clone().sub(oud));
+  }
+
+  #straal([x, y]) {
+    const r = (this.kijker ??= new THREE.Raycaster());
+    r.setFromCamera(new THREE.Vector2((x / this.houder.clientWidth) * 2 - 1, 1 - (y / this.houder.clientHeight) * 2), this.cam);
+    return r;
+  }
+  #opScherm(p) {
+    const q = p.clone().project(this.cam);
+    return q.z < 1 ? [((q.x + 1) / 2) * this.houder.clientWidth, ((1 - q.y) / 2) * this.houder.clientHeight] : null;
+  }
+  // De plant onder de aanwijzer, of anders de dichtstbijzijnde op de grond binnen `marge` beeldpunten.
+  #plantBij(p, marge) {
+    this.scene.updateMatrixWorld();
+    const raak = this.#straal(p).intersectObjects([this.vast, this.groen], true).find((h) => !h.object.material.transparent);
+    const { items } = this.stand;
+    let nr = raak?.object.userData.wie?.[raak.instanceId] ?? -1;
+    if (nr < 0 && raak?.point.y < 0.5) {
+      let best = marge;
+      for (const i of this.getekend) for (const q of items[i].pts) {
+        const voet = W(...q), s = voet.distanceTo(raak.point) < 1.5 && this.#opScherm(voet);
+        const d = s ? Math.hypot(s[0] - p[0], s[1] - p[1]) : Infinity;
+        if (d < best) { best = d; nr = i; }
+      }
+    }
+    if (nr < 0) return null;
+    // Sleep aan de voet van de plant die het dichtst bij het aangeraakte punt staat.
+    const voet = items[nr].pts.map((q) => W(...q)).sort((a, b) => Math.hypot(a.x - raak.point.x, a.z - raak.point.z) - Math.hypot(b.x - raak.point.x, b.z - raak.point.z))[0];
+    const opScherm = this.#opScherm(voet);
+    return opScherm && { nr, item: items[nr], voet, opScherm };
+  }
+
+  // Ringen op de grond laten zien welke groep je vastpakt; rood betekent te dicht op de erfgrens.
+  #omring(item, d = [0, 0], fout = false) {
+    if (!item && !this.ringen.children.length) return;
+    for (const o of [...this.ringen.children]) { this.ringen.remove(o); o.dispose(); }
+    if (item) {
+      const p = PLANTEN[item.sp], r = Math.max(0.45, p.vorm === 'klim' ? 0 : p.r * groei(p, this.stand.g) + 0.1), O = new THREE.Object3D();
+      const o = new THREE.InstancedMesh(this.vorm.ring, this.mat.ring, item.pts.length);
+      item.pts.forEach((q, i) => { O.position.copy(W(q[0] + d[0], q[1] + d[1], 0.05)); O.scale.setScalar(r); O.updateMatrix(); o.setMatrixAt(i, O.matrix); });
+      this.mat.ring.color.set(fout ? '#E0182D' : '#FFFFFF');
+      o.renderOrder = 9; o.frustumCulled = false;
+      this.ringen.add(o);
+    }
+    this.beeld();
+  }
+
+  #verzet(delen, [du, dv]) {
+    const mx = this.vorm.bol.userData.mx ??= new THREE.Object3D().matrix;
+    for (const { o, i, m } of delen) {
+      mx.copy(m); mx.elements[12] -= du; mx.elements[14] -= dv;
+      o.setMatrixAt(i, mx); o.instanceMatrix.needsUpdate = true;
+    }
+    this.beeld();
+  }
+
+  #invoer() {
+    const h = this.houder;
+    let sleep = null, wijst = 0;
+    const plek = (e) => { const r = h.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    const los = () => {
+      h.releasePointerCapture?.(sleep.id);
+      h.classList.remove('sleept');
+      this.stuur.enabled = true;
+      this.#omring(null);
+      sleep = null;
+    };
+    // Luister eerder dan OrbitControls: wie een plant vastpakt, draait het beeld niet.
+    h.addEventListener('pointerdown', (e) => {
+      if (sleep) {
+        // Een tweede vinger: zet de plant terug en laat beide vingers het beeld bedienen.
+        const { id, p, delen } = sleep, r = h.getBoundingClientRect();
+        this.#verzet(delen, [0, 0]); los();
+        this.r.domElement.dispatchEvent(new PointerEvent('pointerdown', { pointerId: id, pointerType: e.pointerType, clientX: p[0] + r.left, clientY: p[1] + r.top }));
+        return;
+      }
+      if (this.greep !== 'plant' || e.button || !e.isPrimary || !this.stand) return;
+      const p = plek(e), g = this.#plantBij(p, e.pointerType === 'mouse' ? 10 : 24);
+      if (!g) return;
+      e.stopPropagation();
+      cancelAnimationFrame(this.raf);
+      this.stuur.enabled = false;
+      const delen = [];
+      for (const o of this.groen.children) o.userData.wie.forEach((nr, i) => {
+        if (nr !== g.nr) return;
+        const m = new THREE.Object3D().matrix; o.getMatrixAt(i, m); delen.push({ o, i, m });
+      });
+      sleep = { ...g, id: e.pointerId, begin: p, p, delen, d: null };
+      h.setPointerCapture(e.pointerId);
+      h.classList.add('sleept');
+      this.#omring(g.item);
+    }, true);
+    h.addEventListener('pointermove', (e) => {
+      const p = plek(e);
+      if (!sleep) {
+        // Met een muis zie je vooraf welke groep je vastpakt.
+        if (this.greep !== 'plant' || e.pointerType !== 'mouse' || e.buttons) return;
+        cancelAnimationFrame(wijst);
+        wijst = requestAnimationFrame(() => {
+          if (sleep || this.greep !== 'plant') return;
+          const g = this.#plantBij(p, 10);
+          h.classList.toggle('pakbaar', !!g);
+          this.#omring(g?.item ?? null);
+        });
+        return;
+      }
+      if (e.pointerId !== sleep.id) return;
+      sleep.p = p;
+      const dx = p[0] - sleep.begin[0], dy = p[1] - sleep.begin[1];
+      if (!sleep.d && Math.hypot(dx, dy) < 5) return;
+      const { origin: o, direction: r } = this.#straal([sleep.opScherm[0] + dx, sleep.opScherm[1] + dy]).ray;
+      if (r.y > -0.02) return; // boven de horizon ligt geen grond
+      const t = -o.y / r.y, { u0, u1, v0, v1 } = KADER.staand;
+      const u = klem(-(o.x + r.x * t), u0, u1), v = klem(-(o.z + r.z * t), v0, v1);
+      sleep.d = [u + sleep.voet.x, v + sleep.voet.z];
+      const erf = erfafstand(sleep.item, sleep.d);
+      this.#verzet(sleep.delen, sleep.d);
+      this.#omring(sleep.item, sleep.d, !erf.ok);
+      this.bij.tijdensSlepen(sleep.item, sleep.d, erf);
+    });
+    const klaar = (e) => {
+      if (e.pointerId !== sleep?.id) return;
+      const { item, d, delen } = sleep;
+      los();
+      if (d && e.type === 'pointerup') this.bij.verplaats(item, d);
+      else this.#verzet(delen, [0, 0]);
+    };
+    h.addEventListener('pointerup', klaar);
+    h.addEventListener('pointercancel', klaar);
+    h.addEventListener('pointerleave', () => { if (!sleep) { cancelAnimationFrame(wijst); h.classList.remove('pakbaar'); this.#omring(null); } });
   }
 
   #maat() {
@@ -290,8 +443,11 @@ export class DrieD {
       const o = new THREE.Mesh(new THREE.CylinderGeometry(b.b / 2, b.b / 2, 0.05, 9), new THREE.MeshLambertMaterial({ color: '#B7B2A6' }));
       o.position.copy(W(b.u, b.v, 0.05)); o.receiveShadow = true; this.vast.add(o);
     } else if (b.soort === 'auto') {
-      this.#blok(b.u, b.v, 0.25, b.b, b.d, 0.55, '#8FA3AD'); this.#blok(b.u + 0.2, b.v, 0.8, b.b * 0.55, b.d * 0.86, 0.6, '#4B5B63');
-      for (const s of [-1, 1]) for (const t of [-1, 1]) this.#blok(b.u + s * b.b * 0.31, b.v + t * (b.d / 2 - 0.1), 0, 0.62, 0.22, 0.6, '#2B3034');
+      // Met de lange kant langs u of v
+      const langsU = b.b > b.d, l = Math.max(b.b, b.d), br = Math.min(b.b, b.d);
+      const deel = (x, y, z, lx, ly, h, kl) => this.#blok(b.u + (langsU ? x : y), b.v + (langsU ? y : x), z, langsU ? lx : ly, langsU ? ly : lx, h, kl);
+      deel(0, 0, 0.25, l, br, 0.55, '#8FA3AD'); deel(0.2, 0, 0.8, l * 0.55, br * 0.86, 0.6, '#4B5B63');
+      for (const s of [-1, 1]) for (const t of [-1, 1]) deel(s * l * 0.31, t * (br / 2 - 0.1), 0, 0.62, 0.22, 0.6, '#2B3034');
     } else if (b.soort === 'compost') this.#blok(b.u, b.v, 0, b.b, b.d, 0.9, '#7A5B41');
   }
 
@@ -320,17 +476,19 @@ export class DrieD {
     const { items, m, g, filter, plant } = this.stand;
     for (const o of [...this.groen.children]) { this.groen.remove(o); o.dispose(); }
     const zak = { bol: [], tak: [], spriet: [], stip: [] };
+    let nr = -1; // bij welke plantgroep een vorm hoort, zodat je hem kunt aanwijzen en slepen
     const O = new THREE.Object3D(), op = new THREE.Vector3(0, 1, 0), dir = new THREE.Vector3();
     const zet = (soort, x, y, z, sx, sy, sz, kleur, rx = 0, ry = 0, rz = 0) => {
       O.position.set(x, y, z); O.rotation.set(rx, ry, rz); O.scale.set(sx, sy, sz); O.updateMatrix();
-      zak[soort].push([O.matrix.clone(), kleur]);
+      zak[soort].push([O.matrix.clone(), kleur, nr]);
     };
     const tak = (a, b, dik, kleur) => {
       dir.subVectors(b, a); const l = dir.length();
       O.position.copy(a); O.quaternion.setFromUnitVectors(op, dir.normalize()); O.scale.set(dik, l, dik); O.updateMatrix();
-      zak.tak.push([O.matrix.clone(), kleur]);
+      zak.tak.push([O.matrix.clone(), kleur, nr]);
     };
     for (const it of items) {
+      nr++;
       const p = PLANTEN[it.sp], staat = toestand(p, m), gf = groei(p, g), rnd = toeval(it.id + '3');
       const dof = (filter && !filter(p, m)) || (plant && plant !== it.sp);
       const verf = (k) => (dof ? meng(k, '#C9D3C4', 0.78) : k);
@@ -419,11 +577,12 @@ export class DrieD {
         };
         const boomachtig = p.vorm === 'boom' || p.vorm === 'meerstam';
         const opp = klem(r * h, 0.05, 6);
-        const grootBloem = { magnolia: 0.12, rododendron: 0.13, pioen: 0.1, hibiscus: 0.08, clematis: 0.08, daglelie: 0.08, vlinderstruik: 0.09 }[it.sp] ?? (boomachtig ? 0.06 : 0.04);
+        const grootBloem = { magnolia: 0.12, rododendron: 0.13, pioen: 0.1, dahlia: 0.09, hibiscus: 0.08, clematis: 0.08, daglelie: 0.08, vlinderstruik: 0.09 }[it.sp] ?? (boomachtig ? 0.06 : 0.04);
         if (bloeit(p, m) && p.vorm !== 'spits') strooi(klem(Math.round((grootBloem > 0.07 ? 22 : boomachtig ? 90 : 34) * opp * p.bloei.d), 5, 420), grootBloem, p.bloei.kl);
-        if (draagt(p, m)) strooi(klem(Math.round(9 * opp), 5, 40), { appel: 0.075, peer: 0.07, nashi: 0.08, pruim: 0.05, vijg: 0.055 }[it.sp] ?? 0.032, p.vrucht.kl, true);
+        if (draagt(p, m)) strooi(klem(Math.round(9 * opp), 5, 40), { appel: 0.075, peer: 0.07, handpeer: 0.07, nashi: 0.08, pruim: 0.05, vijg: 0.055 }[it.sp] ?? 0.032, p.vrucht.kl, true);
       }
     }
+    nr = -1;
     // Groente in de bakken
     if (m >= 4 && m <= 10) for (const b of BOUWSELS) {
       if (b.soort !== 'bak' || b.leeg) continue;
@@ -438,7 +597,9 @@ export class DrieD {
       const o = new THREE.InstancedMesh(this.vorm[s], this.mat[s], zak[s].length);
       zak[s].forEach(([mx, k], i) => { o.setMatrixAt(i, mx); o.setColorAt(i, kleur.set(k)); });
       o.castShadow = s !== 'stip'; o.receiveShadow = true; o.frustumCulled = false;
+      o.userData.wie = zak[s].map((z) => z[2]);
       this.groen.add(o);
     }
+    this.getekend = new Set(this.groen.children.flatMap((o) => o.userData.wie).filter((i) => i >= 0));
   }
 }

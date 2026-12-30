@@ -35,7 +35,14 @@
       <div class="filters" role="group" aria-label="Laat planten oplichten" id="filters"></div>
       <div class="kaartvak" id="kaart"></div>
       <div class="kaartvak" id="dried" hidden></div>
-      <div class="blikken" id="blikken" role="group" aria-label="Kijk vanaf" hidden></div>
+      <div class="stuur3d" id="stuur3d" hidden>
+        <fieldset class="keuze" id="greep"><legend>Wat slepen doet</legend>
+          <label><input type="radio" name="greep" value="draai" checked><span>Beeld draaien</span></label>
+          <label><input type="radio" name="greep" value="beeld"><span>Beeld schuiven</span></label>
+          <label><input type="radio" name="greep" value="plant"><span>Planten schuiven</span></label>
+        </fieldset>
+        <div class="blikken" id="blikken" role="group" aria-label="Kijk vanaf"></div>
+      </div>
       <div class="zoomknoppen" id="zoom">
         <button type="button" data-zoom="1.5" aria-label="Inzoomen">+</button>
         <button type="button" data-zoom="0.667" aria-label="Uitzoomen">−</button>
