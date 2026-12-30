@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="nl" data-seizoen="zomer">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voor kijken, achter plukken: ons tuinplan</title>
+<meta name="claude:search" content="Interactief tuinontwerp in het Nederlands. Je schuift door de maanden, ziet zon en schaduw, bekijkt de tuin als plattegrond of in 3D en tikt op planten voor bloei, oogst en verzorging. Met plantenlijst, onderhoudskalender en aanlegplan. Groene, getekende stijl.">
+<meta name="description" content="Interactief tuinontwerp met fruitbomen, bessen, kruiden, eetbare bloemen, een kas en een kleine moestuin.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='19' r='11' fill='%23C8324A'/%3E%3Cpath d='M16 9c0-5 4-7 9-7 0 5-4 8-9 7z' fill='%2324523A'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/stijl.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="kop">
+  <a class="merknaam" href="#plan">Ons tuinplan</a>
+  <nav aria-label="Onderdelen">
+    <a href="#plekken">Plekken</a>
+    <a href="#beplanting">Beplanting</a>
+    <a href="#beschutting">Beschutting</a>
+    <a href="#onderhoud">Onderhoud</a>
+    <a href="#aanleg">Aanleg</a>
+  </nav>
+</header>
+
+<main>
+  <section id="plan" class="plan" aria-label="Het tuinplan">
+    <div class="veld">
+      <div class="titel">
+        <h1>Voor kijken, <br>achter plukken</h1>
+        <p id="ondertitel"></p>
+      </div>
+      <div class="filters" role="group" aria-label="Laat planten oplichten" id="filters"></div>
+      <div class="kaartvak" id="kaart"></div>
+      <div class="kaartvak" id="dried" hidden></div>
+      <div class="blikken" id="blikken" role="group" aria-label="Kijk vanaf" hidden></div>
+      <div class="zoomknoppen" id="zoom">
+        <button type="button" data-zoom="1.5" aria-label="Inzoomen">+</button>
+        <button type="button" data-zoom="0.667" aria-label="Uitzoomen">−</button>
+        <button type="button" data-zoom="0" aria-label="Hele tuin tonen">⤢</button>
+      </div>
+      <div class="kompas" id="kompas" aria-hidden="true"><svg viewBox="-20 -20 40 40"><path d="M0-6 5 15 0 11-5 15Z"/><text y="-9">N</text></svg></div>
+      <button type="button" class="knop klaar" id="klaar" data-schuif hidden>Klaar met schuiven</button>
+      <p class="melding" id="melding" role="status" hidden></p>
+    </div>
+
+    <div class="bediening">
+      <div class="maandvak">
+        <button type="button" class="speel" id="speel" aria-label="Speel het jaar af">▶</button>
+        <div class="maandschuif">
+          <label for="maand" class="maandnaam" id="maandnaam">juni</label>
+          <input type="range" id="maand" min="1" max="12" step="1" value="6" aria-label="Maand">
+          <div class="maandletters" aria-hidden="true"><span>j</span><span>f</span><span>m</span><span>a</span><span>m</span><span>j</span><span>j</span><span>a</span><span>s</span><span>o</span><span>n</span><span>d</span></div>
+        </div>
+      </div>
+      <fieldset class="keuze" id="groei"><legend>Leeftijd</legend>
+        <label><input type="radio" name="groei" value="0"><span>Aanplant</span></label>
+        <label><input type="radio" name="groei" value="1"><span>3 jaar</span></label>
+        <label><input type="radio" name="groei" value="2" checked><span>Volgroeid</span></label>
+      </fieldset>
+      <div class="zonvak">
+        <label class="schakel"><input type="checkbox" id="zon" checked><span>Zon en schaduw</span></label>
+        <label class="uurvak"><input type="range" id="uur" min="5" max="22" step="0.5" value="15" aria-label="Tijdstip"><output id="uurnaam" for="uur">15:00</output></label>
+      </div>
+      <fieldset class="keuze" id="weergave"><legend>Weergave</legend>
+        <label><input type="radio" name="weergave" value="2d" checked><span>Plattegrond</span></label>
+        <label><input type="radio" name="weergave" value="3d"><span>3D</span></label>
+      </fieldset>
+    </div>
+
+    <aside class="paneel" id="paneel" aria-live="polite"></aside>
+  </section>
+
+  <section id="plekken" class="blok">
+    <h2>De plekken</h2>
+    <p class="inleiding" id="plekken-inleiding"></p>
+    <ol class="plekkenlijst" id="plekkenlijst"></ol>
+  </section>
+
+  <section id="beplanting" class="blok">
+    <div class="blokkop">
+      <div>
+        <h2>De beplanting</h2>
+        <p class="inleiding">Alles van jullie lijst staat erin. Tik op een plant voor het advies over ras, plek en verzorging.</p>
+      </div>
+      <button type="button" class="knop" id="kopieer">Kopieer boodschappenlijst</button>
+    </div>
+    <div class="chips" id="lijstfilters" role="group" aria-label="Filter de plantenlijst"></div>
+    <p class="legenda"><span><i class="lg bloei"></i>bloei, in de kleur van de bloem</span><span><i class="lg oogst"></i>oogst</span></p>
+    <div id="plantenlijst"></div>
+  </section>
+
+  <section id="beschutting" class="blok donker">
+    <h2>Beschutting</h2>
+    <p class="inleiding" id="beschutting-inleiding"></p>
+    <div class="kanten" id="kanten"></div>
+    <p class="klein" id="regels"></p>
+  </section>
+
+  <section id="onderhoud" class="blok">
+    <h2>Onderhoud</h2>
+    <p class="inleiding" id="onderhoud-inleiding"></p>
+    <ol class="jaar" id="jaar"></ol>
+  </section>
+
+  <section id="aanleg" class="blok">
+    <h2>Aanleg, stap voor stap</h2>
+    <p class="inleiding" id="aanleg-inleiding"></p>
+    <ol class="fasen" id="fasen"></ol>
+  </section>
+</main>
+
+<footer class="voet"><p id="voet"></p></footer>
+</body>
+</html>

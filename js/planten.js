@@ -1,0 +1,372 @@
+// Alle planten in het ontwerp.
+//
+// wens   = stond op de wensenlijst      heeft = aantal dat er al is
+// per    = aantal bollen of knollen per getekend plekje (standaard 1)
+// giftig = waarschuwing (null = geen)   eet   = wat je ervan eet (null = niets)
+// hond   = waarom je oplet met een hond, bij planten die voor mensen niet giftig zijn
+// verplant = wanneer en hoe je een plant die er al staat verhuist, als dat nodig is
+// h / r  = volgroeide hoogte / straal in meters
+// blad   = [eerste, laatste] maand in blad; groen: true = wintergroen
+// Maanden zijn 1 t/m 12.
+
+export const SOORTEN = {
+  fruitboom: 'Fruitbomen',
+  bes: 'Bessen',
+  bloem: 'Eetbare bloemen',
+  kruid: 'Kruiden',
+  sier: 'Sierplanten',
+  klimmer: 'Klimmers',
+  bol: 'Bollen en knollen',
+  haag: 'Haag en beschutting',
+  bodem: 'Bodembedekkers',
+};
+
+export const PLANTEN = {
+  // ─── Fruitbomen ─────────────────────────────────────────────
+  appel: {
+    naam: 'Appel', latijn: 'Malus domestica', soort: 'fruitboom', wens: true,
+    ras: "'Santana' en 'Topaz', op zwakke onderstam (M26)",
+    vorm: 'boom', h: 3.2, r: 1.5, blad: [4, 11], kleur: '#5E9440', herfst: '#C9A227',
+    bloei: { m: [4, 5], kl: '#FBE3EA', d: 0.9 }, vrucht: { m: [8, 9, 10], kl: '#D63A2F' }, oogst: [9, 10],
+    eet: 'Appels, vers of als moes',
+    zorg: 'Eén keer per jaar snoeien, in februari. Beide rassen hebben weinig last van schurft, dus spuiten is niet nodig.',
+    let: 'Twee rassen bestuiven elkaar. Met één boom ben je afhankelijk van een appelboom bij de buren.',
+  },
+  peer: {
+    naam: 'Peer', latijn: 'Pyrus communis', soort: 'fruitboom', wens: true, heeft: 1,
+    ras: 'De boom die er al is',
+    vorm: 'boom', h: 3.8, r: 1.5, blad: [4, 11], kleur: '#5A8F3E', herfst: '#D08A2B',
+    bloei: { m: [4], kl: '#FFFFFF', d: 0.9 }, vrucht: { m: [8, 9], kl: '#C7C24A' }, oogst: [9],
+    eet: 'Peren, vers of gestoofd',
+    zorg: 'Licht snoeien in februari.',
+    verplant: 'Staat hij goed, laat hem dan staan. Moet hij toch weg, doe het dan in februari of begin maart, zolang hij kaal is en het niet vriest. Maak de kluit ongeveer tien keer zo breed als de stam dik is.',
+    let: "De nashipeer kan de bestuiver zijn als beide tegelijk bloeien. Dat hangt af van het ras van jullie peer. Draagt hij weinig, dan helpt een tweede ras, zoals 'Conference'.",
+  },
+  nashi: {
+    naam: 'Nashipeer', latijn: 'Pyrus pyrifolia', soort: 'fruitboom', wens: true,
+    ras: "'Shinseiki' (deels zelfbestuivend)",
+    vorm: 'boom', h: 3.2, r: 1.4, blad: [4, 11], kleur: '#6A9C45', herfst: '#C8502C',
+    bloei: { m: [4], kl: '#FFFFFF', d: 0.9 }, vrucht: { m: [8, 9], kl: '#D9A94A' }, oogst: [8, 9],
+    eet: 'Knapperige, sappige peren',
+    zorg: 'In juni de vruchtjes uitdunnen tot één per trosje, dan worden ze groot.',
+  },
+  pruim: {
+    naam: 'Pruim', latijn: 'Prunus domestica', soort: 'fruitboom', wens: true,
+    ras: "'Opal' (zelfbestuivend)",
+    vorm: 'boom', h: 3.6, r: 1.6, blad: [4, 10], kleur: '#6B9A4B', herfst: '#C9A63A',
+    bloei: { m: [4], kl: '#FFFFFF', d: 0.9 }, vrucht: { m: [7, 8], kl: '#7A3B7E' }, oogst: [7, 8],
+    eet: 'Pruimen, vers of als jam',
+    zorg: 'Snoei alleen in de zomer, direct na de oogst. In de winter kan loodglans binnendringen.',
+    hond: 'Ruim gevallen pruimen op. Een pit kan vast komen te zitten in de darmen en bevat blauwzuur.',
+  },
+  moerbei: {
+    naam: 'Moerbei', latijn: 'Morus', soort: 'fruitboom', wens: true, heeft: 1,
+    ras: 'De boom die er al is',
+    vorm: 'boom', h: 3.8, r: 1.9, blad: [5, 10], kleur: '#4C8A3B', herfst: '#E0C341',
+    vrucht: { m: [7, 8], kl: '#4B1E3F' }, oogst: [7, 8],
+    eet: 'Zoete bessen die je van de boom plukt',
+    zorg: 'Eén keer per winter terugsnoeien om hem klein te houden, vóór januari om bloeden te voorkomen.',
+    verplant: 'Staat hij goed, laat hem dan staan. Moet hij toch weg, doe het dan eind maart, vlak voor hij uitloopt. Dan is de grond warmer en slaat hij beter aan. Houd de kluit zo heel mogelijk.',
+    let: 'Rijpe bessen geven vlekken. Daarom staat hij boven gras en niet boven het terras.',
+  },
+  vijg: {
+    naam: 'Vijg', latijn: 'Ficus carica', soort: 'fruitboom', wens: true, heeft: 1,
+    ras: 'De plant die er al is',
+    vorm: 'struik', h: 2.4, r: 1.3, blad: [5, 11], kleur: '#4F8F45', herfst: '#D7B740',
+    vrucht: { m: [8, 9], kl: '#5B3A5A' }, oogst: [8, 9],
+    eet: 'Vijgen; het blad geeft een kokosgeur aan siroop',
+    zorg: 'Bij strenge vorst de eerste jaren inpakken met vliesdoek. Verder weinig werk.',
+    verplant: 'Staat hij goed, laat hem dan staan. Moet hij toch weg, doe het dan eind maart of begin april, na de strengste vorst en voor hij uitloopt. Houd de kluit zo heel mogelijk.',
+    let: 'Het melksap kan de huid irriteren, vooral in de zon. Snoei met handschoenen.',
+    hond: 'Van blad, takken en sap kan een hond ziek worden. Rijpe vijgen zijn niet giftig.',
+  },
+  krent: {
+    naam: 'Drents krentenboompje', latijn: 'Amelanchier lamarckii', soort: 'fruitboom',
+    ras: 'Meerstammig',
+    vorm: 'meerstam', h: 4.2, r: 1.7, blad: [4, 10], kleur: '#6F9A4A', herfst: '#D9622B',
+    bloei: { m: [4], kl: '#FFFFFF', d: 1 }, vrucht: { m: [6, 7], kl: '#6A2345' }, oogst: [6, 7],
+    eet: 'Zoete krentjes, als de merels iets overlaten',
+    zorg: 'Geen. Hooguit om de paar jaar een oude tak eruit.',
+  },
+
+  // ─── Bessen ────────────────────────────────────────────────
+  honingbes: {
+    naam: 'Honingbes', latijn: 'Lonicera caerulea', soort: 'bes', wens: false, heeft: 2,
+    ras: 'De twee struiken die er al zijn',
+    vorm: 'struik', h: 1.4, r: 0.65, blad: [3, 10], kleur: '#6E9F6A', herfst: '#D6BE4B',
+    bloei: { m: [3, 4], kl: '#F3EFB4', d: 0.4 }, vrucht: { m: [5, 6], kl: '#3F4E8C' }, oogst: [5, 6],
+    eet: 'Het eerste fruit van het jaar',
+    zorg: 'De eerste vijf jaar niet snoeien.',
+    verplant: 'Staan ze goed, laat ze dan staan. Moeten ze toch weg, doe het dan in februari, want ze lopen al in maart uit.',
+    let: 'Twee verschillende rassen geven samen veel meer bessen dan twee dezelfde.',
+  },
+  blauwebes: {
+    naam: 'Blauwe bes', latijn: 'Vaccinium corymbosum', soort: 'bes', wens: true,
+    ras: "'Duke' (vroeg), 'Bluecrop' (midden) en 'Elliott' (laat)",
+    vorm: 'struik', h: 1.6, r: 0.6, blad: [4, 11], kleur: '#5F9560', herfst: '#C2352B',
+    bloei: { m: [5], kl: '#FBF3EE', d: 0.6 }, vrucht: { m: [7, 8, 9], kl: '#40568F' }, oogst: [7, 8, 9],
+    eet: 'Blauwe bessen, drie maanden lang',
+    zorg: 'Elk jaar een laag dennenschors erop. Geef regenwater, geen kraanwater.',
+    let: 'Heeft zure grond nodig (pH 4 tot 5). Op zure zandgrond komt dat goed uit. Meet het wel na.',
+  },
+  framboos: {
+    naam: 'Framboos', latijn: 'Rubus idaeus', soort: 'bes', wens: true,
+    ras: "'Autumn Bliss' (herfstframboos)",
+    vorm: 'stok', h: 1.5, r: 0.35, blad: [4, 11], kleur: '#6DA04F', herfst: '#C7A23B',
+    bloei: { m: [6, 7], kl: '#FFFFFF', d: 0.3 }, vrucht: { m: [8, 9, 10], kl: '#D22B4E' }, oogst: [8, 9, 10],
+    eet: 'Frambozen tot de eerste nachtvorst',
+    zorg: 'In februari alles tot de grond afknippen. Meer snoei is er niet.',
+    let: 'Maakt uitlopers. Een wortelbegrenzer van 40 cm diep houdt ze op hun plek.',
+  },
+  wijnbes: {
+    naam: 'Japanse wijnbes', latijn: 'Rubus phoenicolasius', soort: 'bes', wens: true,
+    ras: 'De gewone soort',
+    vorm: 'klim', h: 2.1, r: 0.8, blad: [4, 11], kleur: '#7BA653', herfst: '#D09A35',
+    bloei: { m: [6], kl: '#F6C6D4', d: 0.3 }, vrucht: { m: [7, 8], kl: '#D8412A' }, oogst: [7, 8],
+    eet: 'Friszoete rode bessen',
+    zorg: 'Na de oogst de oude ranken wegknippen en de nieuwe aan de boog vastzetten.',
+  },
+  bosaardbei: {
+    naam: 'Bosaardbei', latijn: 'Fragaria vesca', soort: 'bodem',
+    ras: 'De gewone soort of een doordragend ras',
+    vorm: 'bodem', h: 0.18, r: 0.3, blad: [1, 12], groen: true, kleur: '#5C9A47', herfst: '#7A8F3E',
+    bloei: { m: [5, 6, 7], kl: '#FFFFFF', d: 0.5 }, vrucht: { m: [6, 7, 8, 9], kl: '#DE2B2B' }, oogst: [6, 7, 8, 9],
+    eet: 'Kleine, geurige aardbeitjes',
+    zorg: 'Geen. Sluit de grond af, zodat onkruid weinig kans krijgt.',
+  },
+
+  // ─── Eetbare bloemen ───────────────────────────────────────
+  calendula: {
+    naam: 'Goudsbloem', latijn: 'Calendula officinalis', soort: 'bloem', wens: true,
+    ras: 'Zaaimengsel, oranje en geel',
+    vorm: 'plukje', h: 0.45, r: 0.22, blad: [4, 11], kleur: '#79A84B', herfst: '#A8A04A',
+    bloei: { m: [6, 7, 8, 9, 10], kl: '#F58A1F', d: 0.9 }, oogst: [6, 7, 8, 9, 10],
+    eet: 'Bloemblaadjes over de sla of in zalf',
+    zorg: 'Eén keer zaaien. Daarna komt hij zelf terug.',
+  },
+  echinacea: {
+    naam: 'Rode zonnehoed', latijn: 'Echinacea purpurea', soort: 'bloem', wens: true,
+    ras: "De gewone soort of 'Magnus'",
+    vorm: 'plukje', h: 0.95, r: 0.25, blad: [4, 10], kleur: '#5D8C46', herfst: '#8E7B45',
+    bloei: { m: [7, 8, 9], kl: '#D0588F', d: 0.7 }, oogst: [7, 8],
+    eet: 'Blad en bloem voor thee',
+    zorg: 'Zaadhoofden laten staan voor de putters. In maart afknippen.',
+    let: "Op jullie lijst stond 'Echina force'. Dat is de merknaam van een product dat van deze plant wordt gemaakt.",
+  },
+  stokroos: {
+    naam: 'Stokroos', latijn: 'Alcea rosea', soort: 'bloem', wens: true,
+    ras: 'Enkelbloemig mengsel',
+    vorm: 'spits', h: 2, r: 0.28, blad: [3, 11], kleur: '#6E9B4C', herfst: '#9A8B48',
+    bloei: { m: [7, 8, 9], kl: '#C9336B', d: 0.8 }, oogst: [7, 8, 9],
+    eet: 'Bloemblaadjes, mooi op taart',
+    zorg: 'Zaait zichzelf uit. Haal blad met roestvlekken weg.',
+  },
+  heemst: {
+    naam: 'Echte heemst', latijn: 'Althaea officinalis', soort: 'bloem', wens: true,
+    ras: 'De gewone soort',
+    vorm: 'plukje', h: 1.3, r: 0.4, blad: [4, 10], kleur: '#87A777', herfst: '#A99A58',
+    bloei: { m: [7, 8, 9], kl: '#F5D3DF', d: 0.6 }, oogst: [7, 8, 9, 10],
+    eet: 'Wortel, jong blad en bloem',
+    zorg: 'In maart afknippen. Houdt van vochtige grond.',
+    let: 'Dit is de marshmallow van jullie lijst. Van de wortel werd vroeger het snoep gemaakt.',
+  },
+  hibiscus: {
+    naam: 'Tuinhibiscus', latijn: 'Hibiscus syriacus', soort: 'bloem', wens: true,
+    ras: "'Oiseau Bleu' (blauwpaars)",
+    vorm: 'struik', h: 2, r: 0.75, blad: [5, 10], kleur: '#5E8F4A', herfst: '#D3B344',
+    bloei: { m: [7, 8, 9], kl: '#8F86D6', d: 0.7 }, oogst: [7, 8, 9],
+    eet: 'Bloemblaadjes, mild van smaak',
+    zorg: 'In maart licht terugsnoeien. Loopt laat uit, dus schrik niet van kale takken in mei.',
+  },
+  lavendel: {
+    naam: 'Lavendel', latijn: 'Lavandula angustifolia', soort: 'bloem', wens: true,
+    ras: "'Hidcote'",
+    vorm: 'plukje', h: 0.45, r: 0.28, blad: [1, 12], groen: true, kleur: '#8FA58C', herfst: '#8FA58C',
+    bloei: { m: [6, 7, 8], kl: '#6B55B5', d: 1 }, oogst: [6, 7, 8],
+    eet: 'Bloemknopjes in thee en koekjes',
+    zorg: 'Eind augustus een derde terugknippen, niet in het oude hout.',
+    let: 'Droog zand is goed, zuur zand niet. Strooi elk voorjaar een handje kalk.',
+    hond: 'Een hond die ervan eet, kan misselijk worden of overgeven.',
+  },
+  oostindische: {
+    naam: 'Oost-Indische kers', latijn: 'Tropaeolum majus', soort: 'bloem',
+    ras: 'Lage soort',
+    vorm: 'bodem', h: 0.3, r: 0.35, blad: [5, 10], kleur: '#7DB05A', herfst: '#A6A84C',
+    bloei: { m: [6, 7, 8, 9, 10], kl: '#EF4B23', d: 0.7 }, oogst: [6, 7, 8, 9, 10],
+    eet: 'Bloem, blad en zaad, peperig als waterkers',
+    zorg: 'In mei drie zaden in de rand van de bak drukken.',
+  },
+
+  // ─── Kruiden ───────────────────────────────────────────────
+  munt: {
+    naam: 'Munt', latijn: 'Mentha', soort: 'kruid', wens: true,
+    ras: 'Marokkaanse munt en appelmunt',
+    vorm: 'plukje', h: 0.5, r: 0.28, blad: [4, 11], kleur: '#5FA557', herfst: '#93964B',
+    bloei: { m: [7, 8], kl: '#CDB7DE', d: 0.3 }, oogst: [5, 6, 7, 8, 9, 10],
+    eet: 'Blad voor thee en salades',
+    zorg: 'In de herfst afknippen.',
+    let: 'Woekert. Plant hem in een ingegraven bak zonder bodem of in een pot.',
+    hond: 'Alleen veel munt geeft een hond maagklachten.',
+  },
+  melisse: {
+    naam: 'Citroenmelisse', latijn: 'Melissa officinalis', soort: 'kruid', wens: true,
+    ras: 'De gewone soort',
+    vorm: 'plukje', h: 0.6, r: 0.3, blad: [4, 11], kleur: '#8CBF5A', herfst: '#A5A04D',
+    bloei: { m: [7, 8], kl: '#F8F6E8', d: 0.2 }, oogst: [5, 6, 7, 8, 9],
+    eet: 'Blad voor thee',
+    zorg: 'In juni half terugknippen. Je krijgt vers blad en minder zaailingen.',
+  },
+  bieslook: {
+    naam: 'Bieslook', latijn: 'Allium schoenoprasum', soort: 'kruid', wens: true,
+    ras: 'De gewone soort',
+    vorm: 'plukje', h: 0.3, r: 0.16, blad: [3, 11], kleur: '#5C9E54', herfst: '#A39F52',
+    bloei: { m: [5, 6], kl: '#B684CE', d: 0.9 }, oogst: [4, 5, 6, 7, 8, 9, 10],
+    eet: 'Sprieten en bloemen',
+    zorg: 'Na de bloei tot 3 cm afknippen, dan groeit hij opnieuw uit.',
+    let: 'Houd narcissen hier weg: hun blad lijkt op bieslook en is giftig.',
+    hond: 'Giftig voor honden, net als ui, prei en knoflook: het tast de rode bloedcellen aan. Komt er een hond, zet de bieslook dan in een hoge bak.',
+  },
+  salie: {
+    naam: 'Salie en tijm', latijn: 'Salvia officinalis, Thymus vulgaris', soort: 'kruid',
+    ras: 'Gewone keukensoorten',
+    vorm: 'plukje', h: 0.4, r: 0.28, blad: [1, 12], groen: true, kleur: '#94AD94', herfst: '#94AD94',
+    bloei: { m: [6], kl: '#8E79C9', d: 0.5 }, oogst: [3, 4, 5, 6, 7, 8, 9, 10, 11],
+    eet: 'Blad, bijna het hele jaar',
+    zorg: 'In april licht terugknippen.',
+  },
+
+  // ─── Sierplanten ───────────────────────────────────────────
+  geranium: {
+    naam: "Geranium 'Rozanne'", latijn: "Geranium 'Rozanne'", soort: 'bodem', wens: true,
+    ras: "'Rozanne'",
+    vorm: 'bodem', h: 0.4, r: 0.42, blad: [4, 11], kleur: '#5F9A4F', herfst: '#B4763B',
+    bloei: { m: [6, 7, 8, 9, 10], kl: '#6B6FD6', d: 0.8 },
+    zorg: 'Eén keer per jaar afknippen, in maart. Sluit de grond af, dus weinig wieden.',
+  },
+  magnolia: {
+    naam: 'Magnolia', latijn: "Magnolia 'Susan'", soort: 'sier', wens: true,
+    ras: "'Susan', bloeit laat en heeft minder last van nachtvorst",
+    vorm: 'boom', h: 3, r: 1.35, blad: [5, 10], kleur: '#5C9048', herfst: '#C6A23E',
+    bloei: { m: [4, 5], kl: '#C2508F', d: 0.9 },
+    zorg: 'Niet snoeien. Niet spitten bij de voet: de wortels liggen ondiep.',
+  },
+  rododendron: {
+    naam: 'Rododendron', latijn: 'Rhododendron', soort: 'sier', wens: true,
+    ras: "'Cunningham's White' en 'Roseum Elegans'",
+    vorm: 'struik', h: 2, r: 0.95, blad: [1, 12], groen: true, kleur: '#37693C', herfst: '#37693C',
+    bloei: { m: [5, 6], kl: '#D987C4', d: 1 },
+    giftig: 'Alle delen zijn giftig voor mens en dier.',
+    zorg: 'Uitgebloeide trossen mogen eraf, maar het hoeft niet. Elk jaar een laag bladaarde.',
+  },
+  pioen: {
+    naam: 'Pioenroos', latijn: 'Paeonia lactiflora', soort: 'sier', wens: true,
+    ras: "'Sarah Bernhardt' en 'Bowl of Beauty'",
+    vorm: 'plukje', h: 0.85, r: 0.42, blad: [4, 10], kleur: '#4F8A48', herfst: '#A85A36',
+    bloei: { m: [5, 6], kl: '#F29BBB', d: 0.7 },
+    giftig: 'Licht giftig voor huisdieren.',
+    zorg: 'Ondiep planten, de neuzen 3 cm onder de grond. Daarna met rust laten.',
+  },
+  iris: {
+    naam: 'Iris', latijn: 'Iris sibirica', soort: 'sier', wens: true,
+    ras: 'Siberische iris, blauw en wit',
+    vorm: 'plukje', h: 0.8, r: 0.25, blad: [4, 11], kleur: '#6E9F5B', herfst: '#B79A46',
+    bloei: { m: [5, 6], kl: '#4C5FC2', d: 0.7 },
+    giftig: 'De wortelstok is giftig.',
+    zorg: 'In maart afknippen. Hoeft zelden gedeeld te worden.',
+  },
+  vlinderstruik: {
+    naam: 'Vlinderstruik', latijn: 'Buddleja', soort: 'sier', wens: true,
+    ras: "Een compact ras dat nauwelijks zaait, zoals 'Blue Chip'",
+    vorm: 'struik', h: 1.6, r: 0.75, blad: [4, 11], kleur: '#8CA67E', herfst: '#9CA06A',
+    bloei: { m: [7, 8, 9], kl: '#8C5BC0', d: 1 },
+    zorg: 'In maart kort terugknippen.',
+    let: 'De gewone vlinderstruik zaait zich overal uit. Kies daarom een ras dat dat niet doet.',
+  },
+
+  // ─── Klimmers ──────────────────────────────────────────────
+  clematis: {
+    naam: 'Clematis', latijn: 'Clematis viticella', soort: 'klimmer', wens: true,
+    ras: "'Étoile Violette'",
+    vorm: 'klim', h: 2.2, r: 0.8, blad: [4, 11], kleur: '#5D9250', herfst: '#A8913F',
+    bloei: { m: [7, 8, 9], kl: '#5B2E91', d: 0.9 },
+    giftig: 'Giftig bij inname. Het sap kan de huid irriteren.',
+    zorg: 'In februari afknippen op 30 cm. Zet de voet in de schaduw.',
+  },
+  jasmijn: {
+    naam: 'Toscaanse jasmijn', latijn: 'Trachelospermum jasminoides', soort: 'klimmer', wens: true,
+    ras: 'De gewone witte soort',
+    vorm: 'klim', h: 2.2, r: 0.8, blad: [1, 12], groen: true, kleur: '#3F7A45', herfst: '#6E5A3A',
+    bloei: { m: [6, 7, 8], kl: '#FFFDF3', d: 0.8 },
+    giftig: 'Niet eetbaar. Het melksap kan de huid irriteren.',
+    zorg: 'Alleen wat bijknippen na de bloei.',
+    let: "Koop op de naam Trachelospermum. De gewone jasmijn (Jasminum officinale) verliest 's winters zijn blad. Deze verdraagt 10 tot 15 graden vorst als hij uit de koude wind staat. Bescherm hem de eerste winters.",
+  },
+
+  // ─── Bollen en knollen ─────────────────────────────────────
+  narcis: {
+    naam: 'Narcis', latijn: 'Narcissus', soort: 'bol', wens: true,
+    ras: "'Tête-à-tête' en 'Thalia'", per: 5,
+    vorm: 'bol', h: 0.3, r: 0.12, blad: [2, 6], kleur: '#6FA35C', herfst: '#B5A95A',
+    bloei: { m: [3, 4], kl: '#F9D22E', d: 1 },
+    giftig: 'Giftig, vooral de bol. Het blad lijkt op bieslook.',
+    zorg: 'Laten staan. Pas afknippen als het blad geel is.',
+  },
+  tulp: {
+    naam: 'Tulp', latijn: 'Tulipa', soort: 'bol', wens: true,
+    ras: "Botanische tulpen, zoals 'Lady Jane' en Tulipa tarda", per: 5,
+    vorm: 'bol', h: 0.3, r: 0.12, blad: [3, 6], kleur: '#7FA873', herfst: '#B5A95A',
+    bloei: { m: [4, 5], kl: '#E0394B', d: 1 },
+    giftig: 'De bol is giftig.',
+    zorg: 'Botanische tulpen komen elk jaar terug. Grote sierlijke tulpen meestal niet.',
+  },
+  ranonkel: {
+    naam: 'Ranonkel', latijn: 'Ranunculus asiaticus', soort: 'bol', wens: true,
+    ras: 'Gemengde kleuren', per: 5,
+    vorm: 'plukje', h: 0.35, r: 0.18, blad: [4, 7], kleur: '#79A95A', herfst: '#B5A95A',
+    bloei: { m: [5, 6], kl: '#F2654A', d: 1 },
+    giftig: 'Giftig bij inname. Het sap kan de huid irriteren.',
+    zorg: 'In maart knollen in potten zetten. In de zomer rooien en vorstvrij bewaren.',
+    let: 'De enige plant van de lijst die niet winterhard is. Daarom in potten bij de voordeur.',
+  },
+
+  // ─── Haag en beschutting ───────────────────────────────────
+  olijfwilg: {
+    naam: 'Olijfwilg', latijn: 'Elaeagnus × submacrophylla', soort: 'haag',
+    ras: 'Haagplanten van 100 tot 125 cm',
+    vorm: 'haag', h: 2, r: 0.42, blad: [1, 12], groen: true, kleur: '#7C9C79', herfst: '#7C9C79',
+    bloei: { m: [10, 11], kl: '#F4EFD8', d: 0.3 }, vrucht: { m: [4, 5], kl: '#C2553A' }, oogst: [4, 5],
+    eet: 'Zoetzure besjes in het voorjaar',
+    zorg: 'Eén keer per jaar knippen, na het broedseizoen.',
+    let: 'Bij langdurige strenge vorst kan hij blad verliezen. Meestal loopt hij weer uit.',
+  },
+  beuk: {
+    naam: 'Beukenhaag', latijn: 'Fagus sylvatica', soort: 'haag', bestaand: true,
+    ras: 'De hagen die er al staan',
+    vorm: 'haag', h: 1.8, r: 0.38, blad: [4, 11], houdtBlad: '#A9744C', kleur: '#6A9A48', herfst: '#B87A45',
+    zorg: 'Eén keer per jaar knippen, eind augustus.',
+    let: 'Houdt in de winter zijn bruine blad, dus blijft ook dan redelijk dicht. Achterin lijkt een deel van de haag een andere, groenere soort. Kijk dat ter plekke na.',
+  },
+};
+
+export const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+
+// Toestand van een plant in een maand: 'kaal', 'weg', 'lente', 'zomer', 'herfst' of 'winterblad'
+export function toestand(p, m) {
+  if (p.groen) return 'zomer';
+  if (p.houdtBlad && (m < p.blad[0] || m > p.blad[1])) return 'winterblad';
+  const [van, tot] = p.blad;
+  if (m < van || m > tot) return ['boom', 'struik', 'meerstam', 'stok', 'klim', 'haag'].includes(p.vorm) ? 'kaal' : 'weg';
+  if (m === van) return 'lente';
+  if (m >= Math.max(tot - 1, 10) || m === tot) return 'herfst';
+  return 'zomer';
+}
+export const bloeit = (p, m) => !!p.bloei && p.bloei.m.includes(m);
+export const draagt = (p, m) => !!p.vrucht && p.vrucht.m.includes(m);
+export const oogstbaar = (p, m) => !!p.oogst && p.oogst.includes(m);
+
+// Groei: [bij aanplant, na 3 jaar, volgroeid]
+const GROEI = {
+  boom: [0.45, 0.7, 1], meerstam: [0.45, 0.7, 1], struik: [0.45, 0.75, 1], haag: [0.55, 0.85, 1],
+  klim: [0.35, 0.8, 1], stok: [0.5, 1, 1], spits: [0.4, 1, 1], plukje: [0.55, 1, 1], bodem: [0.5, 1, 1], bol: [1, 1, 1],
+};
+export const groei = (p, g) => (p.bestaand ? 1 : GROEI[p.vorm][g]);
