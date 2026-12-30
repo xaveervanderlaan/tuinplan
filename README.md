@@ -3,7 +3,7 @@
 **Bekijk de site: https://xaveervanderlaan.github.io/tuinplan/**
 
 Interactief tuinontwerp met fruitbomen, bessen, kruiden, eetbare bloemen, een kas en een kleine moestuin.
-De site is een gewone statische website: er is geen bouwstap.
+De site is een gewone statische website: er is geen bouwstap. Wel hoort `python3 versie.py` bij elke wijziging, zie hieronder.
 
 ## Online
 
@@ -27,6 +27,9 @@ Open daarna http://localhost:8000.
 | `js/teksten.js` | Inleidingen, taken per maand, beschutting en aanlegstappen |
 | `js/plattegrond.js` | Tekent de plattegrond |
 | `js/drie-d.js` | Tekent het 3D-beeld |
+
+**Draai na elke wijziging in `css/`, `js/` of `vendor/` even `python3 versie.py`** en commit ook `index.html`.
+Dat zet een nieuwe code achter de gewijzigde bestanden. Zonder die code kan een browser oude en nieuwe bestanden door elkaar gebruiken, en dan werkt de site niet.
 
 Maten zijn in meters. `u` loopt van de straat naar achteren, `v` van zuid naar noord.
 

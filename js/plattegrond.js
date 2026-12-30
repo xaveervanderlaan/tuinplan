@@ -509,8 +509,8 @@ export class Plattegrond {
     if (bloem) {
       const maat = { dahlia: 0.15, rododendron: 0.2, magnolia: 0.17, pioen: 0.17, hibiscus: 0.14, echinacea: 0.12, stokroos: 0.12, calendula: 0.11, clematis: 0.13, tulp: 0.08, narcis: 0.08, iris: 0.09, ranonkel: 0.1, daglelie: 0.13, geranium: 0.085, heemst: 0.09, vlinderstruik: 0.12, oostindische: 0.09 }[it.sp] ?? (boomachtig ? 0.08 : 0.05);
       const [d, hart] = stip(p.bloei.d * (maat > 0.13 ? 0.35 : boomachtig ? 1.5 : 1), maat);
-      el('path', { d, fill: p.bloei.kl, class: 'bloesem' }, G);
-      if (hart) el('path', { d: hart, fill: { echinacea: '#7A3B1D', narcis: '#F08C1A', hibiscus: '#8E1F4C', geranium: '#F4F2FF', calendula: '#B5531A' }[it.sp] ?? meng(p.bloei.kl, '#F2C53D', 0.55) }, G);
+      el('path', { d, fill: it.kl ?? p.bloei.kl, class: 'bloesem' }, G);
+      if (hart) el('path', { d: hart, fill: { echinacea: '#7A3B1D', narcis: '#F08C1A', hibiscus: '#8E1F4C', geranium: '#F4F2FF', calendula: '#B5531A' }[it.sp] ?? meng(it.kl ?? p.bloei.kl, '#F2C53D', 0.55) }, G);
     }
     if (vrucht) {
       const maat = { appel: 0.11, peer: 0.1, handpeer: 0.1, nashi: 0.11, pruim: 0.085, vijg: 0.09 }[it.sp] ?? 0.05;

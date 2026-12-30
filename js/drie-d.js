@@ -53,7 +53,7 @@ export class DrieD {
   }
 
   #vormen() {
-    const bol = new THREE.IcosahedronGeometry(1, 2).toNonIndexed();
+    const bol = new THREE.IcosahedronGeometry(1, 2);
     const pos = bol.attributes.position, rnd = toeval('blad'), al = new Map();
     for (let i = 0; i < pos.count; i++) {
       const s = [pos.getX(i), pos.getY(i), pos.getZ(i)].map((x) => x.toFixed(3)).join();
@@ -578,7 +578,7 @@ export class DrieD {
         const boomachtig = p.vorm === 'boom' || p.vorm === 'meerstam';
         const opp = klem(r * h, 0.05, 6);
         const grootBloem = { magnolia: 0.12, rododendron: 0.13, pioen: 0.1, dahlia: 0.09, hibiscus: 0.08, clematis: 0.08, daglelie: 0.08, vlinderstruik: 0.09 }[it.sp] ?? (boomachtig ? 0.06 : 0.04);
-        if (bloeit(p, m) && p.vorm !== 'spits') strooi(klem(Math.round((grootBloem > 0.07 ? 22 : boomachtig ? 90 : 34) * opp * p.bloei.d), 5, 420), grootBloem, p.bloei.kl);
+        if (bloeit(p, m) && p.vorm !== 'spits') strooi(klem(Math.round((grootBloem > 0.07 ? 22 : boomachtig ? 90 : 34) * opp * p.bloei.d), 5, 420), grootBloem, it.kl ?? p.bloei.kl);
         if (draagt(p, m)) strooi(klem(Math.round(9 * opp), 5, 40), { appel: 0.075, peer: 0.07, handpeer: 0.07, nashi: 0.08, pruim: 0.05, vijg: 0.055 }[it.sp] ?? 0.032, p.vrucht.kl, true);
       }
     }

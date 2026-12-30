@@ -448,9 +448,9 @@ export const PLANTEN = {
   },
   dahlia: {
     naam: 'Dahlia', latijn: 'Dahlia', soort: 'bol', wens: true, gekocht: true,
-    ras: 'De dahlia’s die jullie al gekocht hebben',
+    ras: 'De rode en roze dahlia’s die jullie al gekocht hebben',
     vorm: 'plukje', h: 0.9, r: 0.28, blad: [5, 10], kleur: '#5B8F47', herfst: '#8A8244',
-    bloei: { m: [7, 8, 9, 10], kl: '#E4572E', d: 0.8 },
+    bloei: { m: [7, 8, 9, 10], kl: '#D5305A', d: 0.8 },
     eet: 'De bloemblaadjes, als de plant niet bespoten is',
     zorg: 'Bewaar de knollen tot half mei droog en vorstvrij. Zet ze dan vlak onder de grond, met een stok erbij. Is het blad in het najaar zwart van de vorst, haal de knollen er dan uit en bewaar ze weer binnen.',
     let: 'De knollen kunnen niet tegen vorst.',
