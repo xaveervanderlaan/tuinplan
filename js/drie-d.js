@@ -289,13 +289,16 @@ export class DrieD {
     } else if (b.soort === 'stap') {
       const o = new THREE.Mesh(new THREE.CylinderGeometry(b.b / 2, b.b / 2, 0.05, 9), new THREE.MeshLambertMaterial({ color: '#B7B2A6' }));
       o.position.copy(W(b.u, b.v, 0.05)); o.receiveShadow = true; this.vast.add(o);
+    } else if (b.soort === 'auto') {
+      this.#blok(b.u, b.v, 0.25, b.b, b.d, 0.55, '#8FA3AD'); this.#blok(b.u + 0.2, b.v, 0.8, b.b * 0.55, b.d * 0.86, 0.6, '#4B5B63');
+      for (const s of [-1, 1]) for (const t of [-1, 1]) this.#blok(b.u + s * b.b * 0.31, b.v + t * (b.d / 2 - 0.1), 0, 0.62, 0.22, 0.6, '#2B3034');
     } else if (b.soort === 'compost') this.#blok(b.u, b.v, 0, b.b, b.d, 0.9, '#7A5B41');
   }
 
   // Schutting of poort: planken tussen palen, in één keer getekend. De poort heeft open kieren en twee vleugels.
-  #hek({ van, naar, h, soort }) {
+  #hek({ van, naar, h, soort, laag }) {
     const du = naar[0] - van[0], dv = naar[1] - van[1], l = Math.hypot(du, dv), poort = soort === 'poort';
-    const n = poort ? 2 : Math.round(l / 1.85), rijen = poort ? 7 : 9, stuk = l / n, hoek = Math.atan2(dv, -du);
+    const n = poort ? 2 : Math.round(l / 1.85), rijen = laag ? 2 : poort ? 7 : 9, stuk = l / n, hoek = Math.atan2(dv, -du);
     const O = new THREE.Object3D(), delen = [], kleur = new THREE.Color();
     const zet = (t, y, lang, hoog, dik, k) => {
       O.position.copy(W(van[0] + du * t, van[1] + dv * t, y)); O.rotation.set(0, hoek, 0); O.scale.set(lang, hoog, dik); O.updateMatrix();
@@ -303,7 +306,7 @@ export class DrieD {
     };
     for (let i = 0; i < n; i++) for (let j = 0; j < rijen; j++) {
       const r = (h - 0.12) / rijen;
-      zet((i + 0.5) / n, 0.06 + r * (j + 0.5), stuk - (poort ? 0.12 : 0.04), r * (poort ? 0.62 : 0.93), 0.03, (i + j) % 2 ? '#A98A66' : '#B39470');
+      zet((i + 0.5) / n, 0.06 + r * (j + 0.5), stuk - (poort ? 0.12 : 0.04), r * (laag ? 0.3 : poort ? 0.62 : 0.93), 0.03, (i + j) % 2 ? '#A98A66' : '#B39470');
     }
     for (let i = 0; i <= n; i++) if (!poort || i !== 1) zet(i / n, (h + 0.05) / 2, 0.1, h + 0.05, 0.1, '#8A6A49');
     if (poort) for (const t of [0.04, 0.48, 0.52, 0.96]) zet(t, h / 2 + 0.02, 0.07, h - 0.06, 0.06, '#8A6A49');
@@ -416,7 +419,7 @@ export class DrieD {
         };
         const boomachtig = p.vorm === 'boom' || p.vorm === 'meerstam';
         const opp = klem(r * h, 0.05, 6);
-        const grootBloem = { magnolia: 0.12, rododendron: 0.13, pioen: 0.1, hibiscus: 0.08, clematis: 0.08, vlinderstruik: 0.09 }[it.sp] ?? (boomachtig ? 0.06 : 0.04);
+        const grootBloem = { magnolia: 0.12, rododendron: 0.13, pioen: 0.1, hibiscus: 0.08, clematis: 0.08, daglelie: 0.08, vlinderstruik: 0.09 }[it.sp] ?? (boomachtig ? 0.06 : 0.04);
         if (bloeit(p, m) && p.vorm !== 'spits') strooi(klem(Math.round((grootBloem > 0.07 ? 22 : boomachtig ? 90 : 34) * opp * p.bloei.d), 5, 420), grootBloem, p.bloei.kl);
         if (draagt(p, m)) strooi(klem(Math.round(9 * opp), 5, 40), { appel: 0.075, peer: 0.07, nashi: 0.08, pruim: 0.05, vijg: 0.055 }[it.sp] ?? 0.032, p.vrucht.kl, true);
       }

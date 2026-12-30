@@ -121,10 +121,10 @@ input[type=range]::-moz-range-thumb { width: 17px; height: 17px; border-radius: 
 .schaduw .nacht { fill: #101f38; }
 .glas { fill: rgb(224 247 246 / .62); stroke: #fff; stroke-width: .1; } .spant { fill: none; stroke: #fff; stroke-width: .05; }
 .lat { fill: none; stroke: #a67c52; stroke-width: .08; opacity: .75; } .balk { fill: none; stroke: #7c5938; stroke-width: .12; opacity: .8; }
-.hek path { fill: none; stroke: #7c5938; } .hek .planken { stroke-width: .13; } .hek .vleugel { stroke-width: .16; stroke: #5f4128; } .hek .draai { stroke-width: .04; stroke-dasharray: .16 .14; opacity: .7; } .hek .paal { fill: #5f4128; stroke: none; }
+.hek path { fill: none; stroke: #7c5938; } .hek .planken { stroke-width: .13; } .hek .laag { stroke-width: .06; } .hek .vleugel { stroke-width: .16; stroke: #5f4128; } .hek .draai { stroke-width: .04; stroke-dasharray: .16 .14; opacity: .7; } .hek .paal { fill: #5f4128; stroke: none; }
 .heknaam { font-size: .72px; fill: #48604c; text-anchor: middle; dominant-baseline: central; } .rand { fill: #a37a52; } .aarde { fill: #5d4330; } .steen { fill: none; stroke: #b9b2a5; stroke-width: .17; }
 .schaal { fill: #4a3f3a; } .gloed { fill: #ef7b2e; } .hout { fill: #b08b62; stroke: #83623f; stroke-width: .04; } .stoel { fill: #5e7f6b; }
-.touw { stroke: #6f5846; stroke-width: .06; } .doek { fill: #e46a4a; stroke: #b94a2e; stroke-width: .04; } .water { fill: #7fb0bf; } .terracotta { fill: #c4693f; } .stapsteen { fill: #cfc9bc; stroke: #a8a294; stroke-width: .03; }
+.touw { stroke: #6f5846; stroke-width: .06; } .doek { fill: #e46a4a; stroke: #b94a2e; stroke-width: .04; } .water { fill: #7fb0bf; } .terracotta { fill: #c4693f; } .auto { fill: #8fa3ad; stroke: #5d6f78; stroke-width: .05; } .ruit { fill: #4b5b63; } .stapsteen { fill: #cfc9bc; stroke: #a8a294; stroke-width: .03; }
 .plant { cursor: pointer; } .raak { fill: transparent; }
 .plant:hover { filter: brightness(1.12); }
 .stoppel, .takjes { fill: none; stroke: #8a6d4d; stroke-width: .03; } .takjes { stroke-width: .035; }
@@ -158,7 +158,7 @@ input[type=range]::-moz-range-thumb { width: 17px; height: 17px; border-radius: 
 .chips .chip[aria-pressed=true] { background: var(--diep); }
 .legenda { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin: 1.2rem 0 0; font-size: .95rem; color: var(--zacht); }
 .lg { display: inline-block; width: 22px; height: 8px; border-radius: 3px; margin-right: .5rem; vertical-align: middle; }
-.lg.bloei { background: linear-gradient(90deg, #d0588f, #6b6fd6, #f9d22e); } .lg.oogst { background: var(--accent); }
+.lg.bloei { background: linear-gradient(90deg, #d0588f, #6b6fd6, #f9d22e); } .lg.oogst { background: var(--accent); } .lg.zaai { background: #3F8FA3; }
 .soort { margin-top: 2.2rem; }
 .soort > div { display: grid; grid-template-columns: 22px minmax(150px, 1.2fr) minmax(200px, 1fr) 9.5rem; align-items: end; gap: .3rem 1rem; margin-bottom: .4rem; }
 .soort h3 { grid-column: 1 / 3; } .soort .maandletters { grid-column: 3; } .soort .maandletters span { width: auto; flex: 1; }
@@ -201,6 +201,8 @@ input[type=range]::-moz-range-thumb { width: 17px; height: 17px; border-radius: 
 .fasen li { display: grid; grid-template-columns: 13rem 1fr; gap: .4rem 2.4rem; padding: 1.5rem 0; border-top: 1px solid var(--lijn); }
 .fasen .wanneer { font-weight: 650; color: var(--accent); }
 .fasen p { max-width: 64ch; } .fasen h3 + p { margin-top: .5rem; } .fasen ul { margin: .7rem 0 0; padding-left: 1.1rem; max-width: 62ch; } .fasen ul li { display: list-item; border: 0; padding: .16rem 0; }
+.tussenkop { margin-top: 3rem; } .stappen { margin: .8rem 0 0; padding-left: 1.3rem; max-width: 66ch; } .stappen li { padding: .3rem 0 .3rem .3rem; } .stappen li::marker { color: var(--accent); font-weight: 650; }
+.kernzaad { color: var(--accent); font-weight: 600; }
 .voet { padding: 2.4rem clamp(16px, 5vw, 72px) 3.4rem; font-size: .95rem; color: var(--zacht); border-top: 1px solid var(--lijn); } .voet p { max-width: 82ch; }
 
 /* Op een laptop past de hele bediening op één rij, zodat de knop voor 3D in beeld blijft */

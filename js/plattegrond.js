@@ -326,7 +326,7 @@ export class Plattegrond {
         el('path', { d: `M${m.map(f).join(' ')}A${f(l / 2)} ${f(l / 2)} 0 0 ${kruis} ${open.map(f).join(' ')}`, class: 'draai' }, g);
       }
       el('path', { d: M(a, punt(0.49)) + M(punt(0.51), c), class: 'vleugel' }, g);
-    } else el('path', { d: M(a, c), class: 'planken' }, g);
+    } else el('path', { d: M(a, c), class: b.laag ? 'planken laag' : 'planken' }, g);
     const n = b.soort === 'poort' ? 1 : Math.round(l / 1.85);
     el('path', { d: Array.from({ length: n + 1 }, (_, i) => cirkel(...punt(i / n), 0.11)).join(''), class: 'paal' }, g);
     if (b.naam) {
@@ -387,6 +387,11 @@ export class Plattegrond {
       el('circle', { r: b.b / 2, class: 'hout' }, g); el('circle', { r: b.b / 2 - 0.1, class: 'water' }, g);
     } else if (b.soort === 'pot') {
       el('circle', { r: b.b / 2, class: 'terracotta' }, g); el('circle', { r: b.b / 2 - 0.06, class: 'aarde' }, g);
+    } else if (b.soort === 'auto') {
+      R({ x: -w / 2, y: -h / 2, width: w, height: h, rx: 0.45, class: 'auto' });
+      const lang = w > h, a = lang ? w : h, c = lang ? h : w;
+      const ruit = (t, l) => (lang ? { x: t * a, y: -c * 0.39, width: l * a, height: c * 0.78, rx: 0.2 } : { x: -c * 0.39, y: t * a, width: c * 0.78, height: l * a, rx: 0.2 });
+      R({ ...ruit(-0.3, 0.58), class: 'ruit' }); R({ ...ruit(-0.17, 0.32), class: 'auto' });
     } else if (b.soort === 'stap') {
       el('path', { d: vlek(0, 0, b.b / 2, toeval(b.u + 'x' + b.v), 7, 0.08), class: 'stapsteen' }, g);
     } else {
@@ -502,7 +507,7 @@ export class Plattegrond {
       return [d, hart];
     };
     if (bloem) {
-      const maat = { rododendron: 0.2, magnolia: 0.17, pioen: 0.17, hibiscus: 0.14, echinacea: 0.12, stokroos: 0.12, calendula: 0.11, clematis: 0.13, tulp: 0.08, narcis: 0.08, iris: 0.09, ranonkel: 0.1, geranium: 0.085, heemst: 0.09, vlinderstruik: 0.12, oostindische: 0.09 }[it.sp] ?? (boomachtig ? 0.08 : 0.05);
+      const maat = { rododendron: 0.2, magnolia: 0.17, pioen: 0.17, hibiscus: 0.14, echinacea: 0.12, stokroos: 0.12, calendula: 0.11, clematis: 0.13, tulp: 0.08, narcis: 0.08, iris: 0.09, ranonkel: 0.1, daglelie: 0.13, geranium: 0.085, heemst: 0.09, vlinderstruik: 0.12, oostindische: 0.09 }[it.sp] ?? (boomachtig ? 0.08 : 0.05);
       const [d, hart] = stip(p.bloei.d * (maat > 0.13 ? 0.35 : boomachtig ? 1.5 : 1), maat);
       el('path', { d, fill: p.bloei.kl, class: 'bloesem' }, G);
       if (hart) el('path', { d: hart, fill: { echinacea: '#7A3B1D', narcis: '#F08C1A', hibiscus: '#8E1F4C', geranium: '#F4F2FF', calendula: '#B5531A' }[it.sp] ?? meng(p.bloei.kl, '#F2C53D', 0.55) }, G);
@@ -562,10 +567,10 @@ export class Plattegrond {
     this.merk.replaceChildren();
     for (const it of this.stand.items) {
       const p = PLANTEN[it.sp];
-      if (p.bestaand || !['boom', 'meerstam', 'struik', 'stok'].includes(p.vorm)) continue;
+      if (!['boom', 'meerstam', 'struik', 'stok'].includes(p.vorm)) continue;
       const q = it.pts[Math.floor(it.pts.length / 2)], [x, y] = this.xy(q);
       const g = el('g', { 'data-x': x, 'data-y': y, class: 'plantlabel' }, this.merk);
-      el('text', {}, g).textContent = p.naam;
+      el('text', {}, g).textContent = p.kort ?? p.naam;
     }
     for (const z of ZONES) {
       const [x, y] = this.xy([z.u, z.v]);

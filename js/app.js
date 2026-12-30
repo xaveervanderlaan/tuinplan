@@ -1,7 +1,7 @@
 // Verbindt de bediening met de plattegrond, het 3D-beeld en de lijsten.
 import { PLANTEN, SOORTEN, MAANDEN, bloeit, oogstbaar } from './planten.js';
 import { ITEMS, ZONES, BLIKKEN, MATERIAAL, erfafstand, noordInPlan } from './ontwerp.js';
-import { TEKST, TAKEN, KANTEN, FASEN } from './teksten.js';
+import { TEKST, TAKEN, KANTEN, FASEN, MOESTUIN, BASIS } from './teksten.js';
 import { Plattegrond } from './plattegrond.js';
 
 const $ = (s) => document.querySelector(s);
@@ -132,7 +132,8 @@ const feiten = (s, breed) => {
   const p = PLANTEN[s];
   const r = [['Ras', p.ras], ['Eetbaar', p.eet ?? 'Nee, alleen om naar te kijken'], ['Verzorging', p.zorg], ['Grootte', `tot ${nl(p.h)} m hoog en ${nl(p.r * 2)} m breed`]];
   if (!breed) r.push(['In het plan', koopregel(s)]);
-  if (p.verplant) r.push(['Verplanten', p.verplant]);
+  if (p.plaats) r.push(['Plek', p.plaats]);
+  if (p.grond) r.push(['Uit de pot de grond in?', p.grond]);
   if (p.let) r.push(['Let op', p.let]);
   if (p.hond) r.push(['Met een hond', p.hond]);
   return `<dl class="feiten">${r.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;
@@ -282,6 +283,18 @@ $('#kopieer').addEventListener('click', (e) => {
   regels.push(`VERDER NODIG\n${MATERIAAL.join('\n')}`);
   kopieer(regels.join('\n\n'), '', e.target);
 });
+
+// ── Moestuin ──
+const maandrij = (r) => r.map((m) => MAANDEN[m - 1]).join(', ');
+const zaaistrook = (g) => `<span class="strook" style="--bloei:#3F8FA3" role="img" aria-label="zaaien in ${maandrij(g.zaai)}${g.oogst.length ? `; oogst in ${maandrij(g.oogst)}` : ''}">${
+  MAANDEN.map((_, i) => `<i class="${g.zaai.includes(i + 1) ? 'b ' : ''}${g.oogst.includes(i + 1) ? 'o' : ''}"></i>`).join('')}</span>`;
+for (const b of MOESTUIN) {
+  const d = maak(`<div class="soort"><div><h3>${b.bak}</h3><div class="maandletters" aria-hidden="true">${letters}</div></div></div>`);
+  for (const g of b.gewas) d.append(maak(`<details class="rij"><summary><span class="stip" style="background:${g.kl}"></span><span class="plantnaam">${g.naam}${g.kern ? ' <span class="kernzaad" role="img" aria-label="goed om mee te beginnen">★</span>' : ''}<small>${g.ras}</small></span>${zaaistrook(g)}<span class="aantal">${g.start}</span></summary><div class="meer"><p>${g.hoe}</p></div></details>`));
+  $('#zaailijst').append(d);
+}
+for (const t of BASIS) $('#basis').append(maak(`<li>${t}</li>`));
+$('#kopieer-zaad').addEventListener('click', (e) => kopieer(`ZADEN (★ = om mee te beginnen)\n${MOESTUIN.map((b) => `\n${b.bak}\n${b.gewas.map((g) => `${g.kern ? '★ ' : ''}${g.naam}: ${g.ras}, zaaien ${g.start}`).join('\n')}`).join('\n')}`, '', e.target));
 
 for (const k of KANTEN) {
   const top = 2.6;
